@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e50920">
+<title>ONELOVE — La rencontre qui rapproche l’Afrique</title>
+<style>
+:root{--red:#e50920;--dark:#171316;--muted:#77717a;--pink:#fff0f2;--line:#eee8eb}
+*{box-sizing:border-box}body{margin:0;background:#fffafb;color:var(--dark);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0}
+header{height:70px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 max(5vw,18px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:25px;letter-spacing:-1px}.brand b{color:var(--red)}.heart{color:var(--red);font-size:29px}
+nav{display:flex;gap:22px}nav button{background:none;color:#655e66;font-weight:650}nav button.active,nav button:hover{color:var(--red)}
+.header-actions{display:flex;gap:9px}.btn{padding:11px 17px;border-radius:999px;font-weight:750}.primary{background:var(--red);color:white}.outline{background:white;border:1px solid var(--line);color:var(--dark)}
+main{max-width:1150px;margin:34px auto;padding:0 18px}.intro{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}.intro h1{font-size:clamp(27px,4vw,39px);margin:0 0 7px;letter-spacing:-1.3px}.intro p{margin:0;color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}.chip{background:white;border:1px solid var(--line);border-radius:999px;padding:9px 15px;color:#625b63}.chip.selected{background:var(--pink);border-color:#ffc5cd;color:var(--red);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 8px 28px #31101a0a}
+.photo{height:310px;position:relative;background:#f7e6e9;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover;display:block}.badge{position:absolute;left:13px;top:13px;background:#fff;border-radius:999px;padding:7px 10px;font-size:12px;font-weight:750}.online{color:#14834a}.card-info{padding:15px}.card-info h2{font-size:20px;margin:0 0 5px}.card-info p{margin:0;color:var(--muted);font-size:14px}.card-actions{display:flex;gap:10px;margin-top:15px}.card-actions button{height:43px;border-radius:14px;flex:1;font-size:18px}.skip{background:#f5f2f4;color:#777}.like{background:var(--red);color:#fff}.empty{grid-column:1/-1;padding:50px;text-align:center;background:white;border:1px dashed #e7cbd0;border-radius:20px;color:var(--muted)}
+footer{text-align:center;color:#918891;font-size:13px;padding:35px 15px}
+.modal-back{display:none;position:fixed;inset:0;background:#160b10a8;z-index:10;align-items:center;justify-content:center;padding:18px}.modal-back.show{display:flex}.modal{background:#fff;width:min(440px,100%);border-radius:24px;padding:26px;position:relative}.close{position:absolute;right:18px;top:15px;background:#f6f1f3;border-radius:50%;width:34px;height:34px}.modal h2{margin:5px 0 8px}.modal p{color:var(--muted);line-height:1.5}.modal label{display:block;font-size:13px;font-weight:700;margin:13px 0 6px}.modal input{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px}.modal .primary{width:100%;margin-top:17px;padding:14px}
+.notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#21191f;color:white;padding:12px 18px;border-radius:999px;display:none;z-index:20;box-shadow:0 8px 25px #0003}.notice.show{display:block}
+@media(max-width:800px){nav{gap:10px}nav button{font-size:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.photo{height:260px}}
+@media(max-width:560px){header{height:auto;min-height:64px;flex-wrap:wrap;padding:12px 15px;gap:10px}.brand{font-size:22px}nav{order:3;width:100%;justify-content:space-between;border-top:1px solid var(--line);padding-top:10px}.header-actions .outline{display:none}.intro{align-items:start;gap:10px;flex-direction:column}.grid{grid-template-columns:1fr 1fr;gap:11px}.photo{height:210px}.card-info{padding:11px}.card-info h2{font-size:16px}.card-info p{font-size:12px}.card-actions{gap:6px}.card-actions button{height:39px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="heart">♥</span> ONE<b>LOVE</b></div>
+  <nav aria-label="Navigation">
+    <button class="active" data-view="discover">Découvrir</button>
+    <button data-view="likes">Likes <span id="likeCount"></span></button>
+    <button data-view="messages">Messages</button>
+  </nav>
+  <div class="header-actions"><button class="btn outline" id="loginBtn">Se connecter</button><button class="btn primary" id="signupBtn">S’inscrire</button></div>
+</header>
+<main>
+  <section class="intro">
+    <div><h1 id="pageTitle">Faites de belles rencontres ❤️</h1><p id="pageSub">Découvrez des personnes près de chez vous et partout en Afrique.</p></div>
+    <button class="btn outline" id="profileBtn">Mon profil</button>
+  </section>
+  <div class="filters" id="filters">
+    <button class="chip selected" data-filter="Tous">Tous</button>
+    <button class="chip" data-filter="En ligne">En ligne</button>
+    <button class="chip" data-filter="Cameroun">Cameroun</button>
+    <button class="chip" data-filter="Côte d’Ivoire">Côte d’Ivoire</button>
+    <button class="chip" data-filter="Sénégal">Sénégal</button>
+  </div>
+  <section class="grid" id="profiles" aria-live="polite"></section>
+</main>
+<footer>ONELOVE · La rencontre qui rapproche l’Afrique · Réservé aux personnes de 18 ans et plus<br>Prototype de démonstration — les profils affichés sont fictifs.</footer>
+<div class="modal-back" id="modalBack">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="close" id="closeModal" aria-label="Fermer">×</button>
+    <div class="brand"><span class="heart">♥</span> ONE<b>LOVE</b></div>
+    <h2 id="modalTitle">Rejoignez ONELOVE</h2><p id="modalText">Créez votre compte pour commencer à faire des rencontres.</p>
+    <form id="authForm">
+      <label for="contact">Téléphone ou adresse e-mail</label><input id="contact" required placeholder="+237 6XX XXX XXX ou nom@email.com">
+      <label for="password">Mot de passe</label><input id="password" type="password" minlength="8" required placeholder="8 caractères minimum">
+      <button class="btn primary" type="submit" id="submitAuth">Créer mon compte</button>
+    </form>
+    <p style="font-size:12px">En continuant, vous confirmez avoir au moins 18 ans. La création de compte réelle sera activée lors de la connexion au serveur sécurisé.</p>
+  </div>
+</div>
+<div class="notice" id="notice" role="status"></div>
+<script>
+const people=[
+ {id:1,name:"Aïcha",age:25,city:"Douala",country:"Cameroun",online:true,img:"https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=700"},
+ {id:2,name:"Mariam",age:27,city:"Abidjan",country:"Côte d’Ivoire",online:true,img:"https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=700"},
+ {id:3,name:"Fatou",age:24,city:"Dakar",country:"Sénégal",online:false,img:"https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=700"},
+ {id:4,name:"Nadia",age:26,city:"Yaoundé",country:"Cameroun",online:true,img:"https://images.unsplash.com/photo-1517841905240-472988babdf9?w=700"},
+ {id:5,name:"Grace",age:28,city:"Accra",country:"Ghana",online:false,img:"https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=700"},
+ {id:6,name:"Aminata",age:23,city:"Lomé",country:"Togo",online:true,img:"https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=700"}
+];
+// Remplace une URL d'image invalide par une image de secours.
+people[2].img="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=700";
+let filter="Tous",view="discover";const liked=new Set();
+const profiles=document.getElementById("profiles"),notice=document.getElementById("notice");
+function toast(msg){notice.textContent=msg;notice.classList.add("show");setTimeout(()=>notice.classList.remove("show"),2600)}
+function render(){
+ document.getElementById("likeCount").textContent=liked.size?`(${liked.size})`:"";
+ const list=people.filter(p=>(filter==="Tous"||(filter==="En ligne"?p.online:p.country===filter))&&(view!=="likes"||liked.has(p.id)));
+ profiles.innerHTML="";
+ if(view==="messages"){profiles.innerHTML='<div class="empty"><h2>Vos conversations arrivent bientôt 💬</h2><p>La messagerie sécurisée sera activée dans la prochaine étape du développement.</p></div>';return}
+ if(!list.length){profiles.innerHTML='<div class="empty">Aucun profil dans cette sélection pour le moment.</div>';return}
+ list.forEach(p=>{const el=document.createElement("article");el.className="card";el.innerHTML=`<div class="photo"><img src="${p.img}" alt="Portrait de profil fictif" loading="lazy"><span class="badge ${p.online?'online':''}">${p.online?'● En ligne':'Profil'}</span></div><div class="card-info"><h2>${p.name}, ${p.age}</h2><p>⌖ ${p.city}, ${p.country}</p><div class="card-actions"><button class="skip" aria-label="Passer" data-skip="${p.id}">×</button><button class="like" aria-label="Aimer" data-like="${p.id}">${liked.has(p.id)?'♥ Aimé':'♥ J’aime'}</button></div></div>`;profiles.appendChild(el)});
+}
+document.addEventListener("click",e=>{
+ const like=e.target.closest("[data-like]"),skip=e.target.closest("[data-skip]"),nav=e.target.closest("[data-view]"),chip=e.target.closest("[data-filter]");
+ if(like){const id=Number(like.dataset.like);liked.has(id)?liked.delete(id):liked.add(id);render();toast(liked.has(id)?"Profil ajouté à vos likes ❤️":"Like retiré");}
+ if(skip){const card=skip.closest(".card");card?.remove();toast("Profil passé");}
+ if(nav){view=nav.dataset.view;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b===nav));document.getElementById("filters").style.display=view==="messages"?"none":"flex";document.getElementById("pageTitle").textContent=({discover:"Faites de belles rencontres ❤️",likes:"Les profils que vous aimez",messages:"Vos messages"})[view];document.getElementById("pageSub").textContent=({discover:"Découvrez des personnes près de chez vous et partout en Afrique.",likes:"Retrouvez ici les profils qui ont retenu votre attention.",messages:"Votre espace de discussion privé."})[view];render();}
+ if(chip){filter=chip.dataset.filter;document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("selected",c===chip));render();}
+});
+const modal=document.getElementById("modalBack");
+function openModal(login){document.getElementById("modalTitle").textContent=login?"Content de vous revoir !":"Rejoignez ONELOVE";document.getElementById("modalText").textContent=login?"Connectez-vous pour retrouver votre espace.":"Créez votre compte pour commencer à faire des rencontres.";document.getElementById("submitAuth").textContent=login?"Se connecter":"Créer mon compte";modal.classList.add("show")}
+document.getElementById("signupBtn").onclick=()=>openModal(false);document.getElementById("loginBtn").onclick=()=>openModal(true);document.getElementById("profileBtn").onclick=()=>openModal(false);document.getElementById("closeModal").onclick=()=>modal.classList.remove("show");modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("show")});
+document.getElementById("authForm").onsubmit=e=>{e.preventDefault();toast("Démo uniquement : les comptes seront activés après connexion du serveur.");modal.classList.remove("show")};
+render();
+</script>
+</body></html>
