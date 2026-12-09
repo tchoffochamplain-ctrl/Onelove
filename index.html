@@ -96,7 +96,51 @@ document.addEventListener("click",e=>{
 const modal=document.getElementById("modalBack");
 function openModal(login){document.getElementById("modalTitle").textContent=login?"Content de vous revoir !":"Rejoignez ONELOVE";document.getElementById("modalText").textContent=login?"Connectez-vous pour retrouver votre espace.":"Créez votre compte pour commencer à faire des rencontres.";document.getElementById("submitAuth").textContent=login?"Se connecter":"Créer mon compte";modal.classList.add("show")}
 document.getElementById("signupBtn").onclick=()=>openModal(false);document.getElementById("loginBtn").onclick=()=>openModal(true);document.getElementById("profileBtn").onclick=()=>openModal(false);document.getElementById("closeModal").onclick=()=>modal.classList.remove("show");modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("show")});
-document.getElementById("authForm").onsubmit=e=>{e.preventDefault();toast("Démo uniquement : les comptes seront activés après connexion du serveur.");modal.classList.remove("show")};
+document.getElementById("authForm").onsubmit = async (e) => {
+  e.preventDefault();
+
+  const email = document.getElementById("contact").value.trim();
+  const password = document.getElementById("password").value;
+  const button = document.getElementById("submitAuth");
+  const isLogin = button.textContent.toLowerCase().includes("connecter");
+
+  button.disabled = true;
+
+  try {
+    if (isLogin) {
+      const { error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) throw error;
+
+      toast("Connexion réussie !");
+    } else {
+      const { data, error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo: "https://onelove-africa.vercel.app"
+        }
+      });
+
+      if (error) throw error;
+
+      toast(data.session
+        ? "Compte créé avec succès !"
+        : "Compte créé. Vérifie ta boîte e-mail pour confirmer ton adresse."
+      );
+    }
+
+    modal.classList.remove("show");
+
+  } catch (error) {
+    toast(error.message);
+  } finally {
+    button.disabled = false;
+  }
+};
 render();
 </script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
