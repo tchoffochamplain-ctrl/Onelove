@@ -98,5 +98,17 @@ function openModal(login){document.getElementById("modalTitle").textContent=logi
 document.getElementById("signupBtn").onclick=()=>openModal(false);document.getElementById("loginBtn").onclick=()=>openModal(true);document.getElementById("profileBtn").onclick=()=>openModal(false);document.getElementById("closeModal").onclick=()=>modal.classList.remove("show");modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("show")});
 document.getElementById("authForm").onsubmit=e=>{e.preventDefault();toast("Démo uniquement : les comptes seront activés après connexion du serveur.");modal.classList.remove("show")};
 render();
+</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://njxlqdcqhfgrntfpvrlx.supabase.co";
+const SUPABASE_KEY = "COLLE_TA_CLE_PUBLISHABLE_ICI";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+console.log("Connexion ONELOVE à Supabase initialisée !");
 </script>
 </body></html>
