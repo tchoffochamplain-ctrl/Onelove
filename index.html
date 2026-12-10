@@ -154,5 +154,39 @@ const supabaseClient = window.supabase.createClient(
 );
 
 console.log("Connexion ONELOVE à Supabase initialisée !");
-</script>
+</script><div class="modal-back" id="profileModal">
+  <div class="modal">
+    <button class="close" id="closeProfile">×</button>
+    <h2>Mon profil ❤️</h2>
+    <p>Présente-toi aux autres membres de ONELOVE.</p>
+
+    <form id="profileForm">
+      <label>Nom et prénom</label>
+      <input id="displayName" required>
+
+      <label>Date de naissance</label>
+      <input id="birthDate" type="date" required>
+
+      <label>Sexe</label>
+      <select id="gender" required>
+        <option value="">Choisir</option>
+        <option value="Homme">Homme</option>
+        <option value="Femme">Femme</option>
+      </select>
+
+      <label>Pays</label>
+      <input id="country" required>
+
+      <label>Ville</label>
+      <input id="city" required>
+
+      <label>Présentation</label>
+      <textarea id="bio" maxlength="300"></textarea>
+
+      <button class="btn primary" type="submit">
+        Enregistrer mon profil
+      </button>
+    </form>
+  </div>
+</div>
 </body></html>
