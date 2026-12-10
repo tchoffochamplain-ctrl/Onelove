@@ -260,5 +260,44 @@ document.getElementById("profileForm").onsubmit = async (e) => {
   toast("Profil enregistré avec succès ❤️");
   profileModal.classList.remove("show");
 };
+  </script><script>
+async function loadRealProfiles() {
+  const { data, error } = await supabaseClient
+    .from("profiles")
+    .select("id, display_name, birth_date, country, city, avatar_url");
+
+  if (error) {
+    toast("Erreur de chargement des profils : " + error.message);
+    return;
+  }
+
+  people = (data || []).map(p => {
+    const birth = new Date(p.birth_date);
+    const today = new Date();
+    let age = today.getFullYear() - birth.getFullYear();
+
+    if (
+      today.getMonth() < birth.getMonth() ||
+      (today.getMonth() === birth.getMonth() &&
+       today.getDate() < birth.getDate())
+    ) {
+      age--;
+    }
+
+    return {
+      id: p.id,
+      name: p.display_name || "Membre ONELOVE",
+      age: age,
+      city: p.city || "",
+      country: p.country || "",
+      online: false,
+      img: p.avatar_url || ""
+    };
+  });
+
+  render();
+}
+
+loadRealProfiles();
   </script>
 </body></html>
