@@ -188,5 +188,84 @@ console.log("Connexion ONELOVE à Supabase initialisée !");
       </button>
     </form>
   </div>
-</div>
+</div><script>
+const profileModal = document.getElementById("profileModal");
+
+document.getElementById("profileBtn").onclick = async () => {
+  const { data: { user }, error } = await supabaseClient.auth.getUser();
+
+  if (error || !user) {
+    toast("Connecte-toi pour créer ton profil.");
+    openModal(true);
+    return;
+  }
+
+  const { data, error: profileError } = await supabaseClient
+    .from("profiles")
+    .select("*")
+    .eq("id", user.id)
+    .maybeSingle();
+
+  if (profileError) {
+    toast("Impossible de charger ton profil.");
+    return;
+  }
+
+  if (data) {
+    document.getElementById("displayName").value = data.display_name || "";
+    document.getElementById("birthDate").value = data.birth_date || "";
+    document.getElementById("gender").value = data.gender || "";
+    document.getElementById("country").value = data.country || "";
+    document.getElementById("city").value = data.city || "";
+    document.getElementById("bio").value = data.bio || "";
+  }
+
+  profileModal.classList.add("show");
+};
+
+document.getElementById("closeProfile").onclick = () => {
+  profileModal.classList.remove("show");
+};
+
+document.getElementById("profileForm").onsubmit = async (e) => {
+  e.preventDefault();
+
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  if (!user) {
+    toast("Connecte-toi d'abord.");
+    return;
+  }
+
+  const birthDate = document.getElementById("birthDate").value;
+  const age = new Date().getFullYear() - new Date(birthDate).getFullYear();
+
+  if (!birthDate || age < 18) {
+    toast("ONELOVE est réservé aux personnes de 18 ans et plus.");
+    return;
+  }
+
+  const profile = {
+    display_name: document.getElementById("displayName").value.trim(),
+    birth_date: birthDate,
+    gender: document.getElementById("gender").value,
+    country: document.getElementById("country").value.trim(),
+    city: document.getElementById("city").value.trim(),
+    bio: document.getElementById("bio").value.trim()
+  };
+
+  const { error } = await supabaseClient
+    .from("profiles")
+    .update(profile)
+    .eq("id", user.id);
+
+  if (error) {
+    toast("Erreur : " + error.message);
+    return;
+  }
+
+  toast("Profil enregistré avec succès ❤️");
+  profileModal.classList.remove("show");
+};
+  </script>
 </body></html>
