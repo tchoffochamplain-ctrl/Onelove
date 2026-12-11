@@ -285,8 +285,7 @@ document.getElementById("profileForm").onsubmit = async (e) => {
       return;
     }
 
-    const { data: urlData } = supabaseClient.storage
-      .from("avatars")
+    const { data: urlData } = supabaseClient.storage.from("Avatars")
       .getPublicUrl(filePath);
 
     avatarUrl = urlData.publicUrl;
