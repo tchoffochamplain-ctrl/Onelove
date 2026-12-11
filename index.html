@@ -236,11 +236,60 @@ document.getElementById("profileForm").onsubmit = async (e) => {
   }
 
   const birthDate = document.getElementById("birthDate").value;
-  const age = new Date().getFullYear() - new Date(birthDate).getFullYear();
 
-  if (!birthDate || age < 18) {
+  if (!birthDate) {
+    toast("Indique ta date de naissance.");
+    return;
+  }
+
+  const birth = new Date(birthDate);
+  const today = new Date();
+  let age = today.getFullYear() - birth.getFullYear();
+
+  if (
+    today.getMonth() < birth.getMonth() ||
+    (today.getMonth() === birth.getMonth() &&
+     today.getDate() < birth.getDate())
+  ) {
+    age--;
+  }
+
+  if (age < 18) {
     toast("ONELOVE est réservé aux personnes de 18 ans et plus.");
     return;
+  }
+
+  let avatarUrl = null;
+  const avatarFile = document.getElementById("avatar").files[0];
+
+  if (avatarFile) {
+    if (!avatarFile.type.startsWith("image/")) {
+      toast("Choisis un fichier image valide.");
+      return;
+    }
+
+    if (avatarFile.size > 5 * 1024 * 1024) {
+      toast("La photo ne doit pas dépasser 5 Mo.");
+      return;
+    }
+
+    const extension = avatarFile.name.split(".").pop();
+    const filePath = user.id + "/" + crypto.randomUUID() + "." + extension;
+
+    const { error: uploadError } = await supabaseClient.storage
+      .from("avatars")
+      .upload(filePath, avatarFile);
+
+    if (uploadError) {
+      toast("Erreur photo : " + uploadError.message);
+      return;
+    }
+
+    const { data: urlData } = supabaseClient.storage
+      .from("avatars")
+      .getPublicUrl(filePath);
+
+    avatarUrl = urlData.publicUrl;
   }
 
   const profile = {
@@ -251,6 +300,10 @@ document.getElementById("profileForm").onsubmit = async (e) => {
     city: document.getElementById("city").value.trim(),
     bio: document.getElementById("bio").value.trim()
   };
+
+  if (avatarUrl) {
+    profile.avatar_url = avatarUrl;
+  }
 
   const { error } = await supabaseClient
     .from("profiles")
@@ -264,6 +317,7 @@ document.getElementById("profileForm").onsubmit = async (e) => {
 
   toast("Profil enregistré avec succès ❤️");
   profileModal.classList.remove("show");
+  loadRealProfiles();
 };
   </script><script>
 async function loadRealProfiles() {
