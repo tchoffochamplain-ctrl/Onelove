@@ -90,7 +90,7 @@ const {data:existing,error:checkError}=await supabaseClient.from("likes").select
 if(checkError){toast("Erreur lors de la vérification du like.");return;}
 if(existing){
 const {error}=await supabaseClient.from("likes").delete().eq("from_user",user.id).eq("to_user",id);
-if(error){toast("Impossible de retirer ce like.");return;}
+if(error){toast("Erreur : "+error.message);return;}
 liked.delete(id);
 toast("Like retiré");
 }else{
