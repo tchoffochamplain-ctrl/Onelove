@@ -130,6 +130,7 @@ document.getElementById("authForm").onsubmit = async (e) => {
 
       toast("Connexion réussie !");
     } else {
+      const { data: { user } } = await supabaseClient.auth.getUser();
       const { data, error } = await supabaseClient.auth.signUp({
         email,
         password,
@@ -342,7 +343,8 @@ document.getElementById("profileForm").onsubmit = async (e) => {
 async function loadRealProfiles() {
   const { data, error } = await supabaseClient
     .from("profiles")
-    .select("id, display_name, birth_date, country, city, avatar_url");
+    .select("id, display_name, birth_date, country, city, avatar_url")
+.neq("id", user.id);
 
   if (error) {
     toast("Erreur de chargement des profils : " + error.message);
