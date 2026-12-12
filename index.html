@@ -84,6 +84,12 @@ document.addEventListener("click",e=>{
  if(like){
 (async()=>{
 const id=like.dataset.like;
+  if(id.startsWith("demo")){
+  liked.add(id);
+  toast("Like de démonstration enregistré ❤️");
+  render();
+  return;
+  }
 const {data:{user}}=await supabaseClient.auth.getUser();
 if(!user){toast("Connecte-toi pour aimer un profil.");return;}
 const {data:existing,error:checkError}=await supabaseClient.from("likes").select("id").eq("from_user",user.id).eq("to_user",id).maybeSingle();
