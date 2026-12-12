@@ -374,7 +374,15 @@ async function loadRealProfiles() {
       img: p.avatar_url || ""
     };
   });
+const demoProfiles = [
+  {id:"demo1",name:"Amina",age:24,city:"Douala",country:"Cameroun",online:true,img:""},
+  {id:"demo2",name:"Sarah",age:26,city:"Yaoundé",country:"Cameroun",online:false,img:""},
+  {id:"demo3",name:"Nadia",age:23,city:"Abidjan",country:"Côte d'Ivoire",online:true,img:""},
+  {id:"demo4",name:"Kevin",age:28,city:"Libreville",country:"Gabon",online:false,img:""},
+  {id:"demo5",name:"Junior",age:25,city:"Dakar",country:"Sénégal",online:true,img:""}
+];
 
+people = [...people, ...demoProfiles];
   render();
 }
 
