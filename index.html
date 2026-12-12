@@ -95,7 +95,7 @@ liked.delete(id);
 toast("Like retiré");
 }else{
 const {error}=await supabaseClient.from("likes").insert({from_user:user.id,to_user:id});
-if(error){toast("Erreur : "+error.message);return;}
+if(error){toast("Impossible d'enregistrer le like.");return;}
 liked.add(id);
 toast("Profil ajouté à vos likes ❤️");
 }
