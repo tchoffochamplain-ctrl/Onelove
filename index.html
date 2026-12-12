@@ -81,7 +81,27 @@ function render(){
 }
 document.addEventListener("click",e=>{
  const like=e.target.closest("[data-like]"),skip=e.target.closest("[data-skip]"),nav=e.target.closest("[data-view]"),chip=e.target.closest("[data-filter]");
- if(like){const id=Number(like.dataset.like);liked.has(id)?liked.delete(id):liked.add(id);render();toast(liked.has(id)?"Profil ajouté à vos likes ❤️":"Like retiré");}
+ if(like){
+(async()=>{
+const id=like.dataset.like;
+const {data:{user}}=await supabaseClient.auth.getUser();
+if(!user){toast("Connecte-toi pour aimer un profil.");return;}
+const {data:existing,error:checkError}=await supabaseClient.from("likes").select("id").eq("from_user",user.id).eq("to_user",id).maybeSingle();
+if(checkError){toast("Erreur lors de la vérification du like.");return;}
+if(existing){
+const {error}=await supabaseClient.from("likes").delete().eq("from_user",user.id).eq("to_user",id);
+if(error){toast("Impossible de retirer ce like.");return;}
+liked.delete(id);
+toast("Like retiré");
+}else{
+const {error}=await supabaseClient.from("likes").insert({from_user:user.id,to_user:id});
+if(error){toast("Impossible d'enregistrer le like.");return;}
+liked.add(id);
+toast("Profil ajouté à vos likes ❤️");
+}
+render();
+})();
+  }
  if(skip){const card=skip.closest(".card");card?.remove();toast("Profil passé");}
  if(nav){view=nav.dataset.view;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b===nav));document.getElementById("filters").style.display=view==="messages"?"none":"flex";document.getElementById("pageTitle").textContent=({discover:"Faites de belles rencontres ❤️",likes:"Les profils que vous aimez",messages:"Vos messages"})[view];document.getElementById("pageSub").textContent=({discover:"Découvrez des personnes près de chez vous et partout en Afrique.",likes:"Retrouvez ici les profils qui ont retenu votre attention.",messages:"Votre espace de discussion privé."})[view];render();}
  if(chip){filter=chip.dataset.filter;document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("selected",c===chip));render();}
