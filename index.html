@@ -111,7 +111,7 @@ await supabaseClient.rpc("create_match", {
 });
 
 if (matchError) {
-  toast("Like enregistré, mais vérification du match impossible.");
+  toast("Erreur MATCH : " + matchError.message);
 } else if (isMatch) {
   toast("C'est un MATCH ! ❤️ Vous vous aimez mutuellement.");
 } else {
