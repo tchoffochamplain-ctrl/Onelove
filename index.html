@@ -103,7 +103,19 @@ toast("Like retiré");
 const {error}=await supabaseClient.from("likes").insert({from_user:user.id,to_user:id});
 if(error){toast("Erreur : "+error.message);return;}
 liked.add(id);
-toast("Profil ajouté à vos likes ❤️");
+
+const { data: isMatch, error: matchError } =
+await supabaseClient.rpc("create_match", {
+  other_user: id
+});
+
+if (matchError) {
+  toast("Like enregistré, mais vérification du match impossible.");
+} else if (isMatch) {
+  toast("C'est un MATCH ! ❤️ Vous vous aimez mutuellement.");
+} else {
+  toast("Like envoyé avec succès ❤️");
+}
 }
 render();
 })();
