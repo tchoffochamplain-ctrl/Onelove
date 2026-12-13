@@ -228,7 +228,17 @@ console.log("Connexion ONELOVE à Supabase initialisée !");
   </div>
 </div><script>
 const profileModal = document.getElementById("profileModal");
+document.getElementById("logoutBtn").onclick = async () => {
+  const { error } = await supabaseClient.auth.signOut();
 
+  if (error) {
+    toast("Erreur lors de la déconnexion.");
+    return;
+  }
+
+  toast("Déconnexion réussie !");
+  location.reload();
+};
 document.getElementById("profileBtn").onclick = async () => {
   const { data: { user }, error } = await supabaseClient.auth.getUser();
 
