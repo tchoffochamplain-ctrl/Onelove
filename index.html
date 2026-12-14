@@ -79,12 +79,51 @@ function render(){
  if(view==="messages"){profiles.innerHTML='<div class="empty"><h2>Vos conversations arrivent bientôt 💬</h2><p>La messagerie sécurisée sera activée dans la prochaine étape du développement.</p></div>';return}
  if(!list.length){profiles.innerHTML='<div class="empty">Aucun profil dans cette sélection pour le moment.</div>';return}
  list.forEach(p=>{const el=document.createElement("article");el.className="card";el.innerHTML=`<div class="photo"><img src="${p.img}" alt="Portrait de profil fictif" loading="lazy"><span class="badge ${p.online?'online':''}">${p.online?'● En ligne':'Profil'}</span></div><div class="card-info"><h2>${p.name}, ${p.age}</h2><p>⌖ ${p.city}, ${p.country}</p><div class="card-actions"><button class="skip" aria-label="Passer" data-skip="${p.id}">×</button><button class="like" aria-label="Aimer" data-like="${p.id}">${liked.has(p.id)?'♥ Aimé':'♥ J’aime'}</button></div></div>`;profiles.appendChild(el)});
-}async function loadMatches() {
+  } async function loadMatches() {
   const { data: { user } } = await supabaseClient.auth.getUser();
 
   if (!user) {
     toast("Connecte-toi pour voir tes MATCHS.");
     return;
+  }
+
+  const { data: matches, error } = await supabaseClient
+    .from("matches")
+    .select("id,user1_id,user2_id")
+    .or(`user1_id.eq.${user.id},user2_id.eq.${user.id}`);
+
+  if (error) {
+    toast("Erreur : " + error.message);
+    return;
+  }
+
+  if (!matches || matches.length === 0) {
+    profiles.innerHTML = '<div class="empty">Tu n’as pas encore de MATCH ❤️</div>';
+    return;
+  }
+
+  const otherIds = matches.map(m =>
+    m.user1_id === user.id ? m.user2_id : m.user1_id
+  );
+
+  const { data: peopleMatched, error: profileError } = await supabaseClient
+    .from("profiles")
+    .select("id,username,display_name,avatar_url,city,country")
+    .in("id", otherIds);
+
+  if (profileError) {
+    toast("Erreur profils : " + profileError.message);
+    return;
+  }
+
+  profiles.innerHTML = peopleMatched.map(p => `
+    <div class="card">
+      <img src="${p.avatar_url || ''}" alt="Photo de profil">
+      <h3>${p.display_name || p.username || "Membre ONELOVE"}</h3>
+      <p>${p.city || ""} ${p.country || ""}</p>
+      <p>Vous avez un MATCH ❤️</p>
+    </div>
+  `).join("");
   }
 
   const { data, error } = await supabaseClient
