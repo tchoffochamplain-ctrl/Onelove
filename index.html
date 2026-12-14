@@ -381,7 +381,28 @@ console.log("Connexion ONELOVE à Supabase initialisée !");async function updat
 
   if (error) console.error("Présence :", error.message);
 }
+supabaseClient.auth.onAuthStateChange((event) => {
+  if (event === "PASSWORD_RECOVERY") {
+    setTimeout(async () => {
+      const newPassword = prompt("Entre ton nouveau mot de passe (8 caractères minimum) :");
 
+      if (!newPassword || newPassword.length < 8) {
+        toast("Mot de passe invalide. Réessaie.");
+        return;
+      }
+
+      const { error } = await supabaseClient.auth.updateUser({
+        password: newPassword
+      });
+
+      if (error) {
+        toast("Erreur : " + error.message);
+      } else {
+        toast("Mot de passe modifié avec succès !");
+      }
+    }, 0);
+  }
+});
 updateMyPresence();
 setInterval(updateMyPresence, 60000);
 </script><div class="modal-back" id="profileModal">
