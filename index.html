@@ -391,7 +391,8 @@ supabaseClient.auth.onAuthStateChange((event) => {
       }
     }, 0);
   }
-});async function updateMyPresence() {
+});
+async function updateMyPresence() {
   const { data: { user } } = await supabaseClient.auth.getUser();
 
   if (!user) return;
