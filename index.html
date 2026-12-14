@@ -99,6 +99,49 @@ let people = [];
 let filter="Tous",view="discover";const liked=new Set();
 const profiles=document.getElementById("profiles"),notice=document.getElementById("notice");
 function toast(msg){notice.textContent=msg;notice.classList.add("show");setTimeout(()=>notice.classList.remove("show"),2600)}
+  async function loadAdminReports(){
+  const {data: isAdmin, error: adminError} =
+    await supabaseClient.rpc("is_admin");
+
+  if(adminError || isAdmin !== true){
+    toast("Accès réservé aux administrateurs.");
+    return;
+  }
+
+  const {data, error} = await supabaseClient
+    .from("profile_reports")
+    .select("id, reporter_id, reported_user_id, reason, created_at")
+    .order("created_at", {ascending:false});
+
+  profiles.innerHTML = "";
+
+  if(error){
+    toast("Erreur de chargement des signalements.");
+    return;
+  }
+
+  if(!data || data.length === 0){
+    profiles.textContent = "Aucun signalement pour le moment.";
+    return;
+  }
+
+  data.forEach(report => {
+    const card = document.createElement("article");
+    card.className = "card";
+
+    const title = document.createElement("h3");
+    title.textContent = "Signalement reçu";
+
+    const reason = document.createElement("p");
+    reason.textContent = "Motif : " + report.reason;
+
+    const date = document.createElement("p");
+    date.textContent = "Date : " + new Date(report.created_at).toLocaleString();
+
+    card.append(title, reason, date);
+    profiles.appendChild(card);
+  });
+  }
 function render(){ const cityQuery = document.getElementById("citySearch").value.trim().toLowerCase();
                    const ageQuery = document.getElementById("ageSearch").value;
                   const genderQuery = document.getElementById("genderSearch").value;
