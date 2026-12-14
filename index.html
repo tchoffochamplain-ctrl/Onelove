@@ -403,7 +403,6 @@ supabaseClient.auth.onAuthStateChange((event) => {
 
   if (error) console.error("Présence :", error.message);
 }
-supabaseClient.auth.onAuthStateChange((event) => {
 
 updateMyPresence();
 setInterval(updateMyPresence, 60000);
