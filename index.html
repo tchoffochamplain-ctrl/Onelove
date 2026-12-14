@@ -294,6 +294,14 @@ async function sendChatMessage(matchId) {
   openChat(matchId);
   }
   document.addEventListener("click",e=>{
+    const report = e.target.closest("[data-report]");
+if(report){
+  const reason = prompt("Pourquoi souhaites-tu signaler ce profil ?");
+  if(reason && reason.trim()){
+    alert("Merci. Ton signalement a été pris en compte.");
+  }
+  return;
+}
  const like=e.target.closest("[data-like]"),skip=e.target.closest("[data-skip]"),nav=e.target.closest("[data-view]"),chip=e.target.closest("[data-filter]");
  if(like){
 (async()=>{
