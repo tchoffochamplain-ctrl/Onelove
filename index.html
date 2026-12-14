@@ -116,6 +116,11 @@ function render(){
     return;
   }
 
+  if (!peopleMatched || peopleMatched.length === 0) {
+    profiles.innerHTML = '<div class="empty">Aucun profil trouvé.</div>';
+    return;
+  }
+
   profiles.innerHTML = peopleMatched.map(p => `
     <div class="card">
       <img src="${p.avatar_url || ''}" alt="Photo de profil">
@@ -124,29 +129,8 @@ function render(){
       <p>Vous avez un MATCH ❤️</p>
     </div>
   `).join("");
-  }
-
-  const { data, error } = await supabaseClient
-    .from("matches")
-    .select(`
-      id,
-      user1_id,
-      user2_id
-    `)
-    .or(`user1_id.eq.${user.id},user2_id.eq.${user.id}`);
-
-  if (error) {
-    toast("Erreur de chargement des MATCHS : " + error.message);
-    return;
-  }
-
-  if (!data || data.length === 0) {
-    profiles.innerHTML = '<div class="empty">Tu n’as pas encore de MATCH ❤️</div>';
-    return;
-  }
-
-  profiles.innerHTML = '<div class="empty">Tes MATCHS sont chargés ❤️</div>';
-  }
+   }
+  
 document.addEventListener("click",e=>{
  const like=e.target.closest("[data-like]"),skip=e.target.closest("[data-skip]"),nav=e.target.closest("[data-view]"),chip=e.target.closest("[data-filter]");
  if(like){
