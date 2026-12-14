@@ -48,6 +48,13 @@ footer{text-align:center;color:#918891;font-size:13px;padding:35px 15px}
   placeholder="Rechercher une ville..."
   style="padding:12px;border-radius:10px;border:1px solid #ccc;width:100%;margin-bottom:12px;"
 >
+    <select id="ageSearch" style="padding:12px;border-radius:10px;border:1px solid #ccc;width:100%;margin-bottom:12px;">
+  <option value="Tous">Tous les âges</option>
+  <option value="18-25">18 à 25 ans</option>
+  <option value="26-35">26 à 35 ans</option>
+  <option value="36-45">36 à 45 ans</option>
+  <option value="46+">46 ans et plus</option>
+    </select>
     <button class="chip selected" data-filter="Tous">Tous</button>
     <button class="chip" data-filter="En ligne">En ligne</button>
     <button class="chip" data-filter="Cameroun">Cameroun</button>
@@ -79,8 +86,9 @@ let filter="Tous",view="discover";const liked=new Set();
 const profiles=document.getElementById("profiles"),notice=document.getElementById("notice");
 function toast(msg){notice.textContent=msg;notice.classList.add("show");setTimeout(()=>notice.classList.remove("show"),2600)}
 function render(){ const cityQuery = document.getElementById("citySearch").value.trim().toLowerCase();
+                   const ageQuery = document.getElementById("ageSearch").value;
  document.getElementById("likeCount").textContent=liked.size?`(${liked.size})`:"";
- const list=people.filter(p=>(cityQuery===""||(p.city||"").toLowerCase().includes(cityQuery))&&(filter==="Tous"||(filter==="En ligne"?p.online:p.country===filter))&&(view!=="likes"||liked.has(p.id)));
+ const list=people.filter(p=>(cityQuery===""||(p.city||"").toLowerCase().includes(cityQuery))&&(ageQuery==="Tous"||(ageQuery==="18-25"?p.age>=18&&p.age<=25:ageQuery==="26-35"?p.age>=26&&p.age<=35:ageQuery==="36-45"?p.age>=36&&p.age<=45:p.age>=46))&&(filter==="Tous"||(filter==="En ligne"?p.online:p.country===filter))&&(view!=="likes"||liked.has(p.id)));
  profiles.innerHTML="";
  if(view==="messages"){profiles.innerHTML='<div class="empty"><h2>Vos conversations arrivent bientôt 💬</h2><p>La messagerie sécurisée sera activée dans la prochaine étape du développement.</p></div>';return}
  if(!list.length){profiles.innerHTML='<div class="empty">Aucun profil dans cette sélection pour le moment.</div>';return}
@@ -315,6 +323,9 @@ render();
  if(chip){filter=chip.dataset.filter;document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("selected",c===chip));render();}
 });
   document.getElementById("citySearch").addEventListener("input", () => {
+  render();
+});
+  document.getElementById("ageSearch").addEventListener("change", () => {
   render();
 });
 const modal=document.getElementById("modalBack");
