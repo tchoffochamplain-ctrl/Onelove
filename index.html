@@ -132,7 +132,80 @@ function render(){
   `).join("");
    }
   
-document.addEventListener("click",e=>{
+async function openChat(matchId) {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  if (!user) {
+    toast("Connecte-toi pour discuter.");
+    return;
+  }
+
+  const { data: messages, error } = await supabaseClient
+    .from("messages")
+    .select("id,sender_id,content,created_at")
+    .eq("match_id", matchId)
+    .order("created_at", { ascending: true });
+
+  if (error) {
+    toast("Erreur messages : " + error.message);
+    return;
+  }
+
+  const escapeText = text => String(text).replace(/[&<>"']/g, c => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;",
+    '"': "&quot;", "'": "&#39;"
+  }[c]));
+
+  profiles.innerHTML = `
+    <div class="card" style="width:100%;padding:20px">
+      <h2>💬 Votre conversation</h2>
+      <div style="max-height:350px;overflow-y:auto;margin:15px 0">
+        ${messages.map(m => `
+          <p style="padding:10px;border-radius:10px;background:${m.sender_id === user.id ? '#fce4ec' : '#eee'}">
+            ${escapeText(m.content)}
+          </p>
+        `).join("") || "Aucun message pour le moment."}
+      </div>
+      <input id="chatInput" type="text" maxlength="2000"
+        placeholder="Écris ton message..." style="width:100%;padding:12px">
+      <button onclick="sendChatMessage('${matchId}')">
+        Envoyer 💌
+      </button>
+      <button onclick="loadMatches()">Retour aux MATCHS</button>
+    </div>
+  `;
+}
+
+async function sendChatMessage(matchId) {
+  const input = document.getElementById("chatInput");
+  const content = input.value.trim();
+
+  if (!content) {
+    toast("Écris d'abord un message.");
+    return;
+  }
+
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  if (!user) {
+    toast("Connecte-toi pour envoyer un message.");
+    return;
+  }
+
+  const { error } = await supabaseClient.from("messages").insert({
+    match_id: matchId,
+    sender_id: user.id,
+    content: content
+  });
+
+  if (error) {
+    toast("Erreur : " + error.message);
+    return;
+  }
+
+  openChat(matchId);
+  }
+  document.addEventListener("click",e=>{
  const like=e.target.closest("[data-like]"),skip=e.target.closest("[data-skip]"),nav=e.target.closest("[data-view]"),chip=e.target.closest("[data-filter]");
  if(like){
 (async()=>{
