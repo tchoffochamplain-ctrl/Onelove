@@ -113,15 +113,7 @@ function toast(msg){notice.textContent=msg;notice.classList.add("show");setTimeo
     .select("id, reporter_id, reported_user_id, reason, created_at, status")
     .order("created_at", {ascending:false});
 
-  const {data: memberProfiles, error: memberError} = await supabaseClient
-  .from("profiles")
-  .select("id, is_suspended")
-  .in("id", data.map(report => report.reported_user_id));
-
-if(memberError){
-  toast("Erreur de chargement des profils.");
-  return;
-}
+  
 
 profiles.innerHTML = "";
 
@@ -134,6 +126,15 @@ profiles.innerHTML = "";
     profiles.textContent = "Aucun signalement pour le moment.";
     return;
   }
+    const {data: memberProfiles, error: memberError} = await supabaseClient
+  .from("profiles")
+  .select("id, is_suspended")
+  .in("id", data.map(report => report.reported_user_id));
+
+if(memberError){
+  toast("Erreur de chargement des profils.");
+  return;
+}
 
   data.forEach(report => {
     const card = document.createElement("article");
