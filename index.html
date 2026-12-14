@@ -377,7 +377,36 @@ render();
 })();
   }
  if(skip){const card=skip.closest(".card");card?.remove();toast("Profil passé");}
- if(nav){view=nav.dataset.view;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b===nav));document.getElementById("filters").style.display=view==="messages"?"none":"flex";document.getElementById("pageTitle").textContent=({discover:"Faites de belles rencontres ❤️",likes:"Les profils que vous aimez",messages:"Vos messages"})[view];document.getElementById("pageSub").textContent=({discover:"Découvrez des personnes près de chez vous et partout en Afrique.",likes:"Retrouvez ici les profils qui ont retenu votre attention.",messages:"Votre espace de discussion privé."})[view];if(view==="messages"){loadMatches();}else{render();}}
+ if(nav){
+  view=nav.dataset.view;
+
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b===nav));
+
+  document.getElementById("filters").style.display=
+    (view==="messages" || view==="admin") ? "none" : "flex";
+
+  document.getElementById("pageTitle").textContent=({
+    discover:"Faites de belles rencontres ❤️",
+    likes:"Les profils que vous aimez",
+    messages:"Vos messages",
+    admin:"Administration"
+  })[view];
+
+  document.getElementById("pageSub").textContent=({
+    discover:"Découvrez des personnes près de chez vous et partout en Afrique.",
+    likes:"Retrouvez ici les profils qui ont retenu votre attention.",
+    messages:"Votre espace de discussion privé.",
+    admin:"Gestion des signalements des membres."
+  })[view];
+
+  if(view==="admin"){
+    loadAdminReports();
+  }else if(view==="messages"){
+    loadMatches();
+  }else{
+    render();
+  }
+  }
  if(chip){filter=chip.dataset.filter;document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("selected",c===chip));render();}
 });
   document.getElementById("citySearch").addEventListener("input", () => {
