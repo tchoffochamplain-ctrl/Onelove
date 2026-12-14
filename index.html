@@ -79,7 +79,7 @@ function render(){
  if(view==="messages"){profiles.innerHTML='<div class="empty"><h2>Vos conversations arrivent bientôt 💬</h2><p>La messagerie sécurisée sera activée dans la prochaine étape du développement.</p></div>';return}
  if(!list.length){profiles.innerHTML='<div class="empty">Aucun profil dans cette sélection pour le moment.</div>';return}
  list.forEach(p=>{const el=document.createElement("article");el.className="card";el.innerHTML=`<div class="photo"><img src="${p.img}" alt="Portrait de profil fictif" loading="lazy"><span class="badge ${p.online?'online':''}">${p.online?'● En ligne':'Profil'}</span></div><div class="card-info"><h2>${p.name}, ${p.age}</h2><p>⌖ ${p.city}, ${p.country}</p><div class="card-actions"><button class="skip" aria-label="Passer" data-skip="${p.id}">×</button><button class="like" aria-label="Aimer" data-like="${p.id}">${liked.has(p.id)?'♥ Aimé':'♥ J’aime'}</button></div></div>`;profiles.appendChild(el)});
-  } async function loadMatches() {
+   async function loadMatches() {
   const { data: { user } } = await supabaseClient.auth.getUser();
 
   if (!user) {
