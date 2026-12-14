@@ -42,6 +42,12 @@ footer{text-align:center;color:#918891;font-size:13px;padding:35px 15px}
     <button class="btn outline" id="logoutBtn">Se déconnecter</button>
   </section>
   <div class="filters" id="filters">
+    <input
+  type="text"
+  id="citySearch"
+  placeholder="Rechercher une ville..."
+  style="padding:12px;border-radius:10px;border:1px solid #ccc;width:100%;margin-bottom:12px;"
+>
     <button class="chip selected" data-filter="Tous">Tous</button>
     <button class="chip" data-filter="En ligne">En ligne</button>
     <button class="chip" data-filter="Cameroun">Cameroun</button>
@@ -72,9 +78,9 @@ let people = [];
 let filter="Tous",view="discover";const liked=new Set();
 const profiles=document.getElementById("profiles"),notice=document.getElementById("notice");
 function toast(msg){notice.textContent=msg;notice.classList.add("show");setTimeout(()=>notice.classList.remove("show"),2600)}
-function render(){
+function render(){ const cityQuery = document.getElementById("citySearch").value.trim().toLowerCase();
  document.getElementById("likeCount").textContent=liked.size?`(${liked.size})`:"";
- const list=people.filter(p=>(filter==="Tous"||(filter==="En ligne"?p.online:p.country===filter))&&(view!=="likes"||liked.has(p.id)));
+ const list=people.filter(p=>(cityQuery===""||(p.city||"").toLowerCase().includes(cityQuery))&&(filter==="Tous"||(filter==="En ligne"?p.online:p.country===filter))&&(view!=="likes"||liked.has(p.id)));
  profiles.innerHTML="";
  if(view==="messages"){profiles.innerHTML='<div class="empty"><h2>Vos conversations arrivent bientôt 💬</h2><p>La messagerie sécurisée sera activée dans la prochaine étape du développement.</p></div>';return}
  if(!list.length){profiles.innerHTML='<div class="empty">Aucun profil dans cette sélection pour le moment.</div>';return}
@@ -307,6 +313,9 @@ render();
  if(skip){const card=skip.closest(".card");card?.remove();toast("Profil passé");}
  if(nav){view=nav.dataset.view;document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b===nav));document.getElementById("filters").style.display=view==="messages"?"none":"flex";document.getElementById("pageTitle").textContent=({discover:"Faites de belles rencontres ❤️",likes:"Les profils que vous aimez",messages:"Vos messages"})[view];document.getElementById("pageSub").textContent=({discover:"Découvrez des personnes près de chez vous et partout en Afrique.",likes:"Retrouvez ici les profils qui ont retenu votre attention.",messages:"Votre espace de discussion privé."})[view];if(view==="messages"){loadMatches();}else{render();}}
  if(chip){filter=chip.dataset.filter;document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("selected",c===chip));render();}
+});
+  document.getElementById("citySearch").addEventListener("input", () => {
+  render();
 });
 const modal=document.getElementById("modalBack");
 function openModal(login){document.getElementById("modalTitle").textContent=login?"Content de vous revoir !":"Rejoignez ONELOVE";document.getElementById("modalText").textContent=login?"Connectez-vous pour retrouver votre espace.":"Créez votre compte pour commencer à faire des rencontres.";document.getElementById("submitAuth").textContent=login?"Se connecter":"Créer mon compte";modal.classList.add("show")}
