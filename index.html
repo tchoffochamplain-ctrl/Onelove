@@ -172,7 +172,7 @@ treatButton.dataset.treatReport = report.id;
 const deleteButton = document.createElement("button");
 deleteButton.textContent = "Supprimer le signalement";
 deleteButton.dataset.deleteReport = report.id;
-    card.append(title, reason, date, status, suspensionStatus, treatButton, deleteButton);
+    card.append(title, reason, date, status, suspensionStatus, suspensionButton, treatButton, deleteButton);
     profiles.appendChild(card);
   });
   }
