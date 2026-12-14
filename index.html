@@ -207,7 +207,13 @@ if (chatProfileError) {
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
   <img src="${chatProfile.avatar_url || ''}" 
        style="width:55px;height:55px;border-radius:50%;object-fit:cover">
-  <h2>${chatProfile.display_name || chatProfile.username || "Membre ONELOVE"}</h2>
+  <h2>
+  ${chatProfile.display_name || chatProfile.username || "Membre ONELOVE"}
+  <br>
+  <small style="color:${chatProfile.last_seen && Date.now() - new Date(chatProfile.last_seen).getTime() < 120000 ? 'green' : 'gray'}">
+    ${chatProfile.last_seen && Date.now() - new Date(chatProfile.last_seen).getTime() < 120000 ? '● En ligne' : '○ Hors ligne'}
+  </small>
+</h2>
 </div>
       <div style="max-height:350px;overflow-y:auto;margin:15px 0">
         ${messages.map(m => `
