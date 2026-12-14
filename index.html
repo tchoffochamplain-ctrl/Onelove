@@ -113,7 +113,17 @@ function toast(msg){notice.textContent=msg;notice.classList.add("show");setTimeo
     .select("id, reporter_id, reported_user_id, reason, created_at, status")
     .order("created_at", {ascending:false});
 
-  profiles.innerHTML = "";
+  const {data: memberProfiles, error: memberError} = await supabaseClient
+  .from("profiles")
+  .select("id, is_suspended")
+  .in("id", data.map(report => report.reported_user_id));
+
+if(memberError){
+  toast("Erreur de chargement des profils.");
+  return;
+}
+
+profiles.innerHTML = "";
 
   if(error){
     toast("Erreur de chargement des signalements.");
