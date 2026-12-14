@@ -204,7 +204,11 @@ if (chatProfileError) {
     .subscribe();
   profiles.innerHTML = `
     <div class="card" style="width:100%;padding:20px">
-      <h2>💬 Votre conversation</h2>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+  <img src="${chatProfile.avatar_url || ''}" 
+       style="width:55px;height:55px;border-radius:50%;object-fit:cover">
+  <h2>${chatProfile.display_name || chatProfile.username || "Membre ONELOVE"}</h2>
+</div>
       <div style="max-height:350px;overflow-y:auto;margin:15px 0">
         ${messages.map(m => `
           <p style="padding:10px;border-radius:10px;background:${m.sender_id === user.id ? '#fce4ec' : '#eee'}">
