@@ -369,19 +369,7 @@ const supabaseClient = window.supabase.createClient(
   SUPABASE_KEY
 );
 
-console.log("Connexion ONELOVE à Supabase initialisée !");async function updateMyPresence() {
-  const { data: { user } } = await supabaseClient.auth.getUser();
-
-  if (!user) return;
-
-  const { error } = await supabaseClient
-    .from("profiles")
-    .update({ last_seen: new Date().toISOString() })
-    .eq("id", user.id);
-
-  if (error) console.error("Présence :", error.message);
-}
-supabaseClient.auth.onAuthStateChange((event) => {
+console.log("Connexion ONELOVE à Supabase initialisée !")supabaseClient.auth.onAuthStateChange((event) => {
   if (event === "PASSWORD_RECOVERY") {
     setTimeout(async () => {
       const newPassword = prompt("Entre ton nouveau mot de passe (8 caractères minimum) :");
@@ -402,7 +390,20 @@ supabaseClient.auth.onAuthStateChange((event) => {
       }
     }, 0);
   }
-});
+});async function updateMyPresence() {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  if (!user) return;
+
+  const { error } = await supabaseClient
+    .from("profiles")
+    .update({ last_seen: new Date().toISOString() })
+    .eq("id", user.id);
+
+  if (error) console.error("Présence :", error.message);
+}
+supabaseClient.auth.onAuthStateChange((event) => {
+
 updateMyPresence();
 setInterval(updateMyPresence, 60000);
 </script><div class="modal-back" id="profileModal">
