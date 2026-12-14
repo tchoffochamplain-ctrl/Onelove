@@ -296,10 +296,44 @@ async function sendChatMessage(matchId) {
   document.addEventListener("click",e=>{
     const report = e.target.closest("[data-report]");
 if(report){
-  const reason = prompt("Pourquoi souhaites-tu signaler ce profil ?");
-  if(reason && reason.trim()){
-    alert("Merci. Ton signalement a été pris en compte.");
+  const id = report.dataset.report;
+
+  if(id.startsWith("demo")){
+    toast("Ce profil de démonstration ne peut pas être signalé.");
+    return;
   }
+
+  const reason = prompt("Pourquoi souhaites-tu signaler ce profil ?");
+
+  if(!reason || reason.trim().length < 5){
+    toast("Explique le motif en au moins 5 caractères.");
+    return;
+  }
+
+  (async()=>{
+    const {data:{user}} = await supabaseClient.auth.getUser();
+
+    if(!user){
+      toast("Connecte-toi pour signaler un profil.");
+      return;
+    }
+
+    const {error} = await supabaseClient
+      .from("profile_reports")
+      .insert({
+        reporter_id: user.id,
+        reported_user_id: id,
+        reason: reason.trim()
+      });
+
+    if(error){
+      toast("Erreur lors du signalement : " + error.message);
+      return;
+    }
+
+    toast("Signalement envoyé avec succès. Merci !");
+  })();
+
   return;
 }
  const like=e.target.closest("[data-like]"),skip=e.target.closest("[data-skip]"),nav=e.target.closest("[data-view]"),chip=e.target.closest("[data-filter]");
