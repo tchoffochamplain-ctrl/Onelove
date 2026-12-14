@@ -131,7 +131,8 @@ function render(){
     </div>
   `).join("");
    }
-  
+
+  let activeChatChannel = null;
 async function openChat(matchId) {
   const { data: { user } } = await supabaseClient.auth.getUser();
 
