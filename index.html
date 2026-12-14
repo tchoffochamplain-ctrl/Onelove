@@ -110,7 +110,7 @@ function toast(msg){notice.textContent=msg;notice.classList.add("show");setTimeo
 
   const {data, error} = await supabaseClient
     .from("profile_reports")
-    .select("id, reporter_id, reported_user_id, reason, created_at")
+    .select("id, reporter_id, reported_user_id, reason, created_at, status")
     .order("created_at", {ascending:false});
 
   profiles.innerHTML = "";
