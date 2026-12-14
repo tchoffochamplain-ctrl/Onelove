@@ -137,12 +137,7 @@ function toast(msg){notice.textContent=msg;notice.classList.add("show");setTimeo
 
     const date = document.createElement("p");
     date.textContent = "Date : " + new Date(report.created_at).toLocaleString();
-
-    card.append(title, reason, date);
-    profiles.appendChild(card);
-  });
-  }
-  const status = document.createElement("p");
+const status = document.createElement("p");
 status.textContent = "Statut : " + report.status;
 
 const treatButton = document.createElement("button");
@@ -152,6 +147,11 @@ treatButton.dataset.treatReport = report.id;
 const deleteButton = document.createElement("button");
 deleteButton.textContent = "Supprimer le signalement";
 deleteButton.dataset.deleteReport = report.id;
+    card.append(title, reason, date);
+    profiles.appendChild(card);
+  });
+  }
+  
 function render(){ const cityQuery = document.getElementById("citySearch").value.trim().toLowerCase();
                    const ageQuery = document.getElementById("ageSearch").value;
                   const genderQuery = document.getElementById("genderSearch").value;
