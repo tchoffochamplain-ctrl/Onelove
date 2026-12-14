@@ -157,6 +157,14 @@ const member = memberProfiles.find(
 const suspensionStatus = document.createElement("p");
 suspensionStatus.textContent =
   member?.is_suspended ? "Membre suspendu" : "Membre actif";
+    const suspensionButton = document.createElement("button");
+
+suspensionButton.textContent = member?.is_suspended
+  ? "Réactiver le membre"
+  : "Suspendre le membre";
+
+suspensionButton.dataset.suspendMember = report.reported_user_id;
+suspensionButton.dataset.suspended = member?.is_suspended ? "true" : "false";
 const treatButton = document.createElement("button");
 treatButton.textContent = "Marquer comme traité";
 treatButton.dataset.treatReport = report.id;
