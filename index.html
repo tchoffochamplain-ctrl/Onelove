@@ -156,7 +156,23 @@ async function openChat(matchId) {
     "&": "&amp;", "<": "&lt;", ">": "&gt;",
     '"': "&quot;", "'": "&#39;"
   }[c]));
+  if (activeChatChannel) {
+    await supabaseClient.removeChannel(activeChatChannel);
+  }
 
+  activeChatChannel = supabaseClient
+    .channel("chat-" + matchId)
+    .on(
+      "postgres_changes",
+      {
+        event: "INSERT",
+        schema: "public",
+        table: "messages",
+        filter: "match_id=eq." + matchId
+      },
+      () => openChat(matchId)
+    )
+    .subscribe();
   profiles.innerHTML = `
     <div class="card" style="width:100%;padding:20px">
       <h2>💬 Votre conversation</h2>
