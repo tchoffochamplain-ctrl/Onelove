@@ -592,7 +592,20 @@ document.getElementById("authForm").onsubmit = async (e) => {
       });
 
       if (error) throw error;
+const { data: { user } } = await supabaseClient.auth.getUser();
 
+const { data: profile, error: profileError } = await supabaseClient
+  .from("profiles")
+  .select("is_suspended")
+  .eq("id", user.id)
+  .single();
+
+if (profileError) throw profileError;
+
+if (profile.is_suspended) {
+  await supabaseClient.auth.signOut();
+  throw new Error("Ton compte ONELOVE est suspendu. Contacte l'administration.");
+  }
       toast("Connexion réussie !");
     } else {
       const { data: { user } } = await supabaseClient.auth.getUser();
