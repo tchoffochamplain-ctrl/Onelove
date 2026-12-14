@@ -463,6 +463,19 @@ const supabaseClient = window.supabase.createClient(
 );
 
 console.log("Connexion ONELOVE à Supabase initialisée !");
+  async function checkAdminAccess(){
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  const button = document.getElementById("adminBtn");
+
+  if(!user || !button) return;
+
+  const { data, error } = await supabaseClient.rpc("is_admin");
+
+  if(!error && data === true){
+    button.style.display = "inline-block";
+  }
+  }
 supabaseClient.auth.onAuthStateChange((event) => {
   if (event === "PASSWORD_RECOVERY") {
     setTimeout(async () => {
