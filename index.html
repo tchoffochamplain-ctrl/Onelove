@@ -170,7 +170,12 @@ async function openChat(matchId) {
         table: "messages",
         filter: "match_id=eq." + matchId
       },
-      () => openChat(matchId)
+      (payload) => {
+  if (payload.new.sender_id !== user.id) {
+    toast("Nouveau message reçu 💬");
+  }
+  openChat(matchId);
+      }
     )
     .subscribe();
   profiles.innerHTML = `
