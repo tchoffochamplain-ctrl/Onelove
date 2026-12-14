@@ -414,6 +414,30 @@ if(report){
 
   return;
 }
+   const suspend = e.target.closest("[data-suspend-member]");
+
+if(suspend){
+  const id = suspend.dataset.suspendMember;
+  const currentlySuspended = suspend.dataset.suspended === "true";
+
+  const action = currentlySuspended ? "réactiver" : "suspendre";
+
+  if(!confirm("Veux-tu vraiment " + action + " ce membre ?")) return;
+
+  const {error} = await supabaseClient
+    .from("profiles")
+    .update({is_suspended: !currentlySuspended})
+    .eq("id", id);
+
+  if(error){
+    toast("Erreur : " + error.message);
+    return;
+  }
+
+  toast(currentlySuspended ? "Membre réactivé." : "Membre suspendu.");
+  loadAdminReports();
+  return;
+  }
     const treat = e.target.closest("[data-treat-report]");
 if(treat){
   const id = treat.dataset.treatReport;
