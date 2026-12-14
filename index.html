@@ -350,6 +350,15 @@ render();
   document.getElementById("genderSearch").addEventListener("change", () => {
   render();
 });
+  document.getElementById("resetFilters").addEventListener("click", () => {
+  document.getElementById("citySearch").value = "";
+  document.getElementById("countrySearch").value = "";
+  document.getElementById("ageSearch").value = "Tous";
+  document.getElementById("genderSearch").value = "Tous";
+  filter = "Tous";
+  document.querySelectorAll(".chip").forEach(c => c.classList.toggle("selected", c.dataset.filter === "Tous"));
+  render();
+});
 const modal=document.getElementById("modalBack");
 function openModal(login){document.getElementById("modalTitle").textContent=login?"Content de vous revoir !":"Rejoignez ONELOVE";document.getElementById("modalText").textContent=login?"Connectez-vous pour retrouver votre espace.":"Créez votre compte pour commencer à faire des rencontres.";document.getElementById("submitAuth").textContent=login?"Se connecter":"Créer mon compte";modal.classList.add("show")}
 document.getElementById("signupBtn").onclick=()=>openModal(false);document.getElementById("loginBtn").onclick=()=>openModal(true);document.getElementById("profileBtn").onclick=()=>openModal(false);document.getElementById("closeModal").onclick=()=>modal.classList.remove("show");modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("show")});
