@@ -149,7 +149,13 @@ profiles.innerHTML = "";
     date.textContent = "Date : " + new Date(report.created_at).toLocaleString();
 const status = document.createElement("p");
 status.textContent = "Statut : " + report.status;
+const member = memberProfiles.find(
+  p => p.id === report.reported_user_id
+);
 
+const suspensionStatus = document.createElement("p");
+suspensionStatus.textContent =
+  member?.is_suspended ? "Membre suspendu" : "Membre actif";
 const treatButton = document.createElement("button");
 treatButton.textContent = "Marquer comme traité";
 treatButton.dataset.treatReport = report.id;
