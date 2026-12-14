@@ -185,6 +185,8 @@ async function openChat(matchId) {
         ${messages.map(m => `
           <p style="padding:10px;border-radius:10px;background:${m.sender_id === user.id ? '#fce4ec' : '#eee'}">
             ${escapeText(m.content)}
+<br>
+<small>${new Date(m.created_at).toLocaleString('fr-FR')}</small>
           </p>
         `).join("") || "Aucun message pour le moment."}
       </div>
