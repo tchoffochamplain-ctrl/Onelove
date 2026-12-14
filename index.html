@@ -693,6 +693,25 @@ supabaseClient.auth.onAuthStateChange((event) => {
     }, 0);
   }
 });
+  setInterval(async () => {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  if (!user) return;
+
+  const { data: profile, error } = await supabaseClient
+    .from("profiles")
+    .select("is_suspended")
+    .eq("id", user.id)
+    .single();
+
+  if (error) return;
+
+  if (profile.is_suspended) {
+    alert("Ton compte ONELOVE est suspendu. Contacte l'administration.");
+    await supabaseClient.auth.signOut();
+    location.reload();
+  }
+}, 30000);
 async function updateMyPresence() {
   const { data: { user } } = await supabaseClient.auth.getUser();
 
