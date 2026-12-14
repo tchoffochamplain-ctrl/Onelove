@@ -476,6 +476,7 @@ console.log("Connexion ONELOVE à Supabase initialisée !");
     button.style.display = "inline-block";
   }
   }
+  checkAdminAccess();
 supabaseClient.auth.onAuthStateChange((event) => {
   if (event === "PASSWORD_RECOVERY") {
     setTimeout(async () => {
