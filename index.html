@@ -418,6 +418,17 @@ if(report){
 
 if(suspend){
   const id = suspend.dataset.suspendMember;
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+if (!user) {
+  toast("Connecte-toi pour continuer.");
+  return;
+}
+
+if (id === user.id) {
+  toast("Tu ne peux pas suspendre ton propre compte administrateur.");
+  return;
+  }
   const currentlySuspended = suspend.dataset.suspended === "true";
 
   const action = currentlySuspended ? "réactiver" : "suspendre";
