@@ -346,7 +346,7 @@ async function sendChatMessage(matchId) {
 
   openChat(matchId);
   }
-  document.addEventListener("click",e=>{
+ document.addEventListener("click",async e=>{
     const report = e.target.closest("[data-report]");
 if(report){
   const id = report.dataset.report;
@@ -387,6 +387,45 @@ if(report){
     toast("Signalement envoyé avec succès. Merci !");
   })();
 
+  return;
+}
+    const treat = e.target.closest("[data-treat-report]");
+if(treat){
+  const id = treat.dataset.treatReport;
+
+  const {error} = await supabaseClient
+    .from("profile_reports")
+    .update({status:"Traité"})
+    .eq("id", id);
+
+  if(error){
+    toast("Erreur lors du traitement.");
+    return;
+  }
+
+  toast("Signalement marqué comme traité.");
+  loadAdminReports();
+  return;
+}
+
+const deleteReport = e.target.closest("[data-delete-report]");
+if(deleteReport){
+  const id = deleteReport.dataset.deleteReport;
+
+  if(!confirm("Supprimer définitivement ce signalement ?")) return;
+
+  const {error} = await supabaseClient
+    .from("profile_reports")
+    .delete()
+    .eq("id", id);
+
+  if(error){
+    toast("Erreur lors de la suppression.");
+    return;
+  }
+
+  toast("Signalement supprimé.");
+  loadAdminReports();
   return;
 }
  const like=e.target.closest("[data-like]"),skip=e.target.closest("[data-skip]"),nav=e.target.closest("[data-view]"),chip=e.target.closest("[data-filter]");
