@@ -127,6 +127,7 @@ function render(){
       <h3>${p.display_name || p.username || "Membre ONELOVE"}</h3>
       <p>${p.city || ""} ${p.country || ""}</p>
       <p>Vous avez un MATCH ❤️</p>
+<button onclick="openChat('${matches.find(m => m.user1_id === p.id || m.user2_id === p.id)?.id}')">Envoyer un message 💬</button>
     </div>
   `).join("");
    }
