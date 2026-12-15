@@ -255,6 +255,23 @@ if (actorIds.length > 0) {
     card.style.padding = "18px";
 
     const title = document.createElement("h3");
+    const actor = actorProfiles[notification.actor_id];
+
+if (actor) {
+  const avatar = document.createElement("img");
+  avatar.src = actor.avatar_url || "";
+  avatar.alt = "Photo de profil";
+  avatar.style.width = "45px";
+  avatar.style.height = "45px";
+  avatar.style.borderRadius = "50%";
+  avatar.style.objectFit = "cover";
+
+  const name = document.createElement("p");
+  name.textContent =
+    actor.display_name || actor.username || "Membre ONELOVE";
+
+  card.append(avatar, name);
+}
     const icon =
   notification.type === "like" ? "❤️" :
   notification.type === "match" ? "💞" :
