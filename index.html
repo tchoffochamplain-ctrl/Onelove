@@ -790,6 +790,19 @@ supabaseClient.auth.onAuthStateChange((event) => {
       }
     }, 0);
   }
+    if (event === "SIGNED_IN") {
+    setTimeout(() => startNotificationRealtime(), 0);
+  }
+
+  if (event === "SIGNED_OUT") {
+    if (notificationChannel) {
+      supabaseClient.removeChannel(notificationChannel);
+      notificationChannel = null;
+    }
+
+    const badge = document.getElementById("notificationCount");
+    if (badge) badge.textContent = "";
+  }
 });
   let notificationChannel = null;
 
