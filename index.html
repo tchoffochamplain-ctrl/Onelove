@@ -791,6 +791,40 @@ supabaseClient.auth.onAuthStateChange((event) => {
     }, 0);
   }
 });
+  let notificationChannel = null;
+
+async function startNotificationRealtime() {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  if (!user) return;
+
+  if (notificationChannel) {
+    await supabaseClient.removeChannel(notificationChannel);
+  }
+
+  notificationChannel = supabaseClient
+    .channel("notifications-" + user.id)
+    .on(
+      "postgres_changes",
+      {
+        event: "INSERT",
+        schema: "public",
+        table: "notifications",
+        filter: "user_id=eq." + user.id
+      },
+      (payload) => {
+        updateNotificationCount();
+        toast("Nouvelle notification 🔔");
+
+        if (view === "notifications") {
+          loadNotifications();
+        }
+      }
+    )
+    .subscribe();
+}
+
+startNotificationRealtime();
   setInterval(async () => {
   const { data: { user } } = await supabaseClient.auth.getUser();
 
