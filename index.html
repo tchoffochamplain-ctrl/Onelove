@@ -955,6 +955,14 @@ setInterval(updateMyPresence, 60000);
       </button>
     </form>
   </div>
+  <div class="modal-back" id="viewProfileModal">
+  <div class="modal">
+    <button class="close" id="closeViewProfile">×</button>
+    <div id="viewProfileContent">
+      Chargement du profil...
+    </div>
+  </div>
+  </div>
 </div><script>
 const profileModal = document.getElementById("profileModal");
 document.getElementById("logoutBtn").onclick = async () => {
