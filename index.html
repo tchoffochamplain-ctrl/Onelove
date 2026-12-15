@@ -206,7 +206,7 @@ function render(){ const cityQuery = document.getElementById("citySearch").value
     .order("created_at", { ascending: false });
 
   if (error) {
-    toast("Erreur de chargement des notifications : " + error.message);
+    toast("Erreur : " + error.message);
     return;
   }
 
@@ -215,6 +215,17 @@ function render(){ const cityQuery = document.getElementById("citySearch").value
   if (!data || data.length === 0) {
     profiles.innerHTML =
       '<div class="empty">Tu n’as pas encore de notifications ❤️</div>';
+    return;
+  }
+
+  const { error: updateError } = await supabaseClient
+    .from("notifications")
+    .update({ is_read: true })
+    .eq("user_id", user.id)
+    .eq("is_read", false);
+
+  if (updateError) {
+    toast("Erreur de mise à jour : " + updateError.message);
     return;
   }
 
@@ -234,13 +245,13 @@ function render(){ const cityQuery = document.getElementById("citySearch").value
       .toLocaleString("fr-FR");
 
     const status = document.createElement("p");
-    status.textContent = notification.is_read
-      ? "Déjà lue"
-      : "Nouvelle notification";
+    status.textContent = "Déjà lue";
 
     card.append(title, content, date, status);
     profiles.appendChild(card);
   });
+
+  updateNotificationCount();
   }
   async function updateNotificationCount() {
   const { data: { user } } = await supabaseClient.auth.getUser();
