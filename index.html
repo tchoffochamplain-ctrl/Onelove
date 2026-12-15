@@ -258,6 +258,8 @@ if (actorIds.length > 0) {
     const actor = actorProfiles[notification.actor_id];
 
 if (actor) {
+  card.dataset.viewProfile = notification.actor_id;
+card.style.cursor = "pointer";
   const avatar = document.createElement("img");
   avatar.src = actor.avatar_url || "";
   avatar.alt = "Photo de profil";
