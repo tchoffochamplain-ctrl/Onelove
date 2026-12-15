@@ -201,7 +201,7 @@ function render(){ const cityQuery = document.getElementById("citySearch").value
 
   const { data, error } = await supabaseClient
     .from("notifications")
-    .select("id, type, title, content, is_read, created_at")
+    .select("id, type, title, content, is_read, created_at, actor_id")
     .eq("user_id", user.id)
     .order("created_at", { ascending: false });
 
@@ -217,7 +217,27 @@ function render(){ const cityQuery = document.getElementById("citySearch").value
       '<div class="empty">Tu n’as pas encore de notifications ❤️</div>';
     return;
   }
+const actorIds = [...new Set(
+  data.map(n => n.actor_id).filter(Boolean)
+)];
 
+let actorProfiles = {};
+
+if (actorIds.length > 0) {
+  const { data: actors, error: actorsError } = await supabaseClient
+    .from("profiles")
+    .select("id, display_name, username, avatar_url")
+    .in("id", actorIds);
+
+  if (actorsError) {
+    toast("Erreur profils : " + actorsError.message);
+    return;
+  }
+
+  actorProfiles = Object.fromEntries(
+    (actors || []).map(p => [p.id, p])
+  );
+}
   const { error: updateError } = await supabaseClient
     .from("notifications")
     .update({ is_read: true })
