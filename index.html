@@ -242,6 +242,31 @@ function render(){ const cityQuery = document.getElementById("citySearch").value
     profiles.appendChild(card);
   });
   }
+  async function updateNotificationCount() {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  const badge = document.getElementById("notificationCount");
+
+  if (!badge) return;
+
+  if (!user) {
+    badge.textContent = "";
+    return;
+  }
+
+  const { count, error } = await supabaseClient
+    .from("notifications")
+    .select("*", { count: "exact", head: true })
+    .eq("user_id", user.id)
+    .eq("is_read", false);
+
+  if (error) {
+    console.error("Erreur compteur :", error.message);
+    return;
+  }
+
+  badge.textContent = count > 0 ? `(${count})` : "";
+  }
   async function loadMatches() {
   const { data: { user } } = await supabaseClient.auth.getUser();
 
