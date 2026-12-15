@@ -235,7 +235,12 @@ function render(){ const cityQuery = document.getElementById("citySearch").value
     card.style.padding = "18px";
 
     const title = document.createElement("h3");
-    title.textContent = notification.title;
+    const icon =
+  notification.type === "like" ? "❤️" :
+  notification.type === "match" ? "💞" :
+  notification.type === "message" ? "💬" : "🔔";
+
+title.textContent = icon + " " + notification.title;
 
     const content = document.createElement("p");
     content.textContent = notification.content || "";
