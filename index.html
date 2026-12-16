@@ -972,6 +972,42 @@ setInterval(updateMyPresence, 60000);
   </div>
 <script>
 const profileModal = document.getElementById("profileModal");
+  async function showChatProfile(userId) {
+  const { data: profile, error } = await supabaseClient
+    .from("profiles")
+    .select("display_name, username, avatar_url, gender, city, country, bio")
+    .eq("id", userId)
+    .single();
+
+  if (error) {
+    toast("Impossible de charger ce profil.");
+    return;
+  }
+
+  const content = document.getElementById("viewProfileContent");
+  content.innerHTML = "";
+
+  const avatar = document.createElement("img");
+  avatar.src = profile.avatar_url || "";
+  avatar.alt = "Photo de profil";
+  avatar.style.cssText = "width:110px;height:110px;border-radius:50%;object-fit:cover;display:block;margin:15px auto";
+
+  const name = document.createElement("h2");
+  name.textContent = profile.display_name || profile.username || "Membre ONELOVE";
+
+  const details = document.createElement("p");
+  details.textContent = [
+    profile.gender || "",
+    profile.city || "",
+    profile.country || ""
+  ].filter(Boolean).join(" • ");
+
+  const bio = document.createElement("p");
+  bio.textContent = profile.bio || "Aucune présentation disponible.";
+
+  content.replaceChildren(avatar, name, details, bio);
+  document.getElementById("viewProfileModal").classList.add("show");
+  }
   const viewProfileModal = document.getElementById("viewProfileModal");
 const viewProfileContent = document.getElementById("viewProfileContent");
 
