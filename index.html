@@ -968,6 +968,59 @@ setInterval(updateMyPresence, 60000);
   </div>
 <script>
 const profileModal = document.getElementById("profileModal");
+  const viewProfileModal = document.getElementById("viewProfileModal");
+const viewProfileContent = document.getElementById("viewProfileContent");
+
+document.getElementById("closeViewProfile").onclick = () => {
+  viewProfileModal.classList.remove("show");
+};
+
+viewProfileModal.addEventListener("click", e => {
+  if (e.target === viewProfileModal) {
+    viewProfileModal.classList.remove("show");
+  }
+});
+
+document.addEventListener("click", async e => {
+  const card = e.target.closest("[data-view-profile]");
+  if (!card) return;
+
+  const userId = card.dataset.viewProfile;
+
+  const { data: profile, error } = await supabaseClient
+    .from("profiles")
+    .select("display_name, username, avatar_url, birth_date, gender, city, country, bio")
+    .eq("id", userId)
+    .single();
+
+  if (error) {
+    toast("Impossible de charger ce profil.");
+    return;
+  }
+
+  viewProfileContent.innerHTML = "";
+
+  const name = document.createElement("h2");
+  name.textContent = profile.display_name || profile.username || "Membre ONELOVE";
+
+  const avatar = document.createElement("img");
+  avatar.src = profile.avatar_url || "";
+  avatar.alt = "Photo de profil";
+  avatar.style.cssText = "width:110px;height:110px;border-radius:50%;object-fit:cover;display:block;margin:15px auto";
+
+  const details = document.createElement("p");
+  details.textContent = [
+    profile.gender || "",
+    profile.city || "",
+    profile.country || ""
+  ].filter(Boolean).join(" • ");
+
+  const bio = document.createElement("p");
+  bio.textContent = profile.bio || "Aucune présentation disponible.";
+
+  viewProfileContent.replaceChildren(avatar, name, details, bio);
+  viewProfileModal.classList.add("show");
+});
 document.getElementById("logoutBtn").onclick = async () => {
   const { error } = await supabaseClient.auth.signOut();
 
