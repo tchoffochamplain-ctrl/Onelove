@@ -1210,7 +1210,7 @@ blockButton.onclick = async () => {
   toast("Utilisateur bloqué avec succès 🚫");
   viewProfileModal.classList.remove("show");
 };
-  viewProfileContent.replaceChildren(avatar, name, details, bio);
+  viewProfileContent.replaceChildren(avatar, name, details, bio, blockButton);
   viewProfileModal.classList.add("show");
 });
 document.getElementById("logoutBtn").onclick = async () => {
