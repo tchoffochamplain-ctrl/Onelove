@@ -408,6 +408,7 @@ if (chatProfileError) {
   toast("Erreur du profil : " + chatProfileError.message);
   return;
   }
+  const viewedUserId = otherUserId;
   const { data: messages, error } = await supabaseClient
     .from("messages")
     .select("id,sender_id,content,created_at")
