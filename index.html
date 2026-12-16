@@ -1034,7 +1034,7 @@ blockButton.onclick = async () => {
   toast("Utilisateur bloqué avec succès 🚫");
   document.getElementById("viewProfileModal").classList.remove("show");
 };
-  content.replaceChildren(avatar, name, details, bio);
+  content.replaceChildren(avatar, name, details, bio, blockButton);
   document.getElementById("viewProfileModal").classList.add("show");
   }
   const viewProfileModal = document.getElementById("viewProfileModal");
