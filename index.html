@@ -982,6 +982,78 @@ setInterval(updateMyPresence, 60000);
   </div>
 <script>
 const profileModal = document.getElementById("profileModal");
+  async function loadBlockedUsers() {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  if (!user) {
+    toast("Connecte-toi pour continuer.");
+    return;
+  }
+
+  const list = document.getElementById("blockedUsersList");
+  list.textContent = "Chargement...";
+
+  const { data: blocks, error } = await supabaseClient
+    .from("user_blocks")
+    .select("blocked_user_id")
+    .eq("blocker_id", user.id);
+
+  if (error) {
+    toast("Erreur : " + error.message);
+    return;
+  }
+
+  const ids = (blocks || []).map(b => b.blocked_user_id);
+  list.innerHTML = "";
+
+  if (ids.length === 0) {
+    list.textContent = "Tu n'as bloqué aucun utilisateur.";
+    return;
+  }
+
+  const { data: profiles, error: profileError } = await supabaseClient
+    .from("profiles")
+    .select("id, display_name, username")
+    .in("id", ids);
+
+  if (profileError) {
+    toast("Erreur : " + profileError.message);
+    return;
+  }
+
+  profiles.forEach(profile => {
+    const row = document.createElement("div");
+    row.style.cssText = "display:flex;justify-content:space-between;align-items:center;margin:12px 0;padding:10px;border-bottom:1px solid #ddd";
+
+    const name = document.createElement("span");
+    name.textContent = profile.display_name || profile.username || "Membre ONELOVE";
+
+    const unblock = document.createElement("button");
+    unblock.textContent = "Débloquer";
+
+    unblock.onclick = async () => {
+      const confirmed = confirm("Veux-tu débloquer cet utilisateur ?");
+      if (!confirmed) return;
+
+      const { error } = await supabaseClient
+        .from("user_blocks")
+        .delete()
+        .eq("blocker_id", user.id)
+        .eq("blocked_user_id", profile.id);
+
+      if (error) {
+        toast("Erreur : " + error.message);
+        return;
+      }
+
+      toast("Utilisateur débloqué ❤️");
+      loadBlockedUsers();
+    };
+
+    row.append(name, unblock);
+    list.appendChild(row);
+  });
+  }
   async function showChatProfile(userId) {
   const { data: profile, error } = await supabaseClient
     .from("profiles")
