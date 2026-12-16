@@ -1054,6 +1054,14 @@ const profileModal = document.getElementById("profileModal");
     list.appendChild(row);
   });
   }
+  document.getElementById("blockedUsersBtn").onclick = async () => {
+  document.getElementById("blockedUsersModal").classList.add("show");
+  await loadBlockedUsers();
+};
+
+document.getElementById("closeBlockedUsers").onclick = () => {
+  document.getElementById("blockedUsersModal").classList.remove("show");
+};
   async function showChatProfile(userId) {
   const { data: profile, error } = await supabaseClient
     .from("profiles")
