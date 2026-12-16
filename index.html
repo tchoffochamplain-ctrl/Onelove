@@ -1180,7 +1180,36 @@ document.addEventListener("click", async e => {
 
   const bio = document.createElement("p");
   bio.textContent = profile.bio || "Aucune présentation disponible.";
+const blockButton = document.createElement("button");
+blockButton.textContent = "Bloquer cet utilisateur 🚫";
+blockButton.style.cssText = "width:100%;margin-top:15px;background:#d32f2f;color:white;padding:12px;border:0;border-radius:10px";
 
+blockButton.onclick = async () => {
+  const confirmed = confirm("Veux-tu vraiment bloquer cet utilisateur ?");
+  if (!confirmed) return;
+
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  if (!user) {
+    toast("Connecte-toi pour continuer.");
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("user_blocks")
+    .insert({
+      blocker_id: user.id,
+      blocked_user_id: userId
+    });
+
+  if (error) {
+    toast("Erreur : " + error.message);
+    return;
+  }
+
+  toast("Utilisateur bloqué avec succès 🚫");
+  viewProfileModal.classList.remove("show");
+};
   viewProfileContent.replaceChildren(avatar, name, details, bio);
   viewProfileModal.classList.add("show");
 });
