@@ -973,6 +973,13 @@ setInterval(updateMyPresence, 60000);
     </div>
   </div>
   </div>
+  <div class="modal-back" id="blockedUsersModal">
+  <div class="modal">
+    <button class="close" id="closeBlockedUsers">×</button>
+    <h2>Utilisateurs bloqués 🚫</h2>
+    <div id="blockedUsersList">Chargement...</div>
+  </div>
+  </div>
 <script>
 const profileModal = document.getElementById("profileModal");
   async function showChatProfile(userId) {
