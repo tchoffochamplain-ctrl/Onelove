@@ -1106,6 +1106,46 @@ const profileModal = document.getElementById("profileModal");
 
   toast("Ta position a été supprimée ❤️");
 };
+  document.getElementById("verificationBtn").onclick = async () => {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  if (!user) {
+    toast("Connecte-toi pour continuer.");
+    return;
+  }
+
+  const status = document.getElementById("verificationStatus");
+
+  const { data: existing, error: checkError } = await supabaseClient
+    .from("verification_requests")
+    .select("status")
+    .eq("user_id", user.id)
+    .order("created_at", { ascending: false })
+    .limit(1);
+
+  if (checkError) {
+    toast("Impossible de vérifier ta demande.");
+    return;
+  }
+
+  if (existing && existing.length > 0) {
+    status.textContent = "Dernière demande : " + existing[0].status;
+    toast("Tu as déjà une demande enregistrée.");
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("verification_requests")
+    .insert({ user_id: user.id });
+
+  if (error) {
+    toast("Erreur : " + error.message);
+    return;
+  }
+
+  status.textContent = "Demande envoyée : En attente.";
+  toast("Demande de vérification envoyée ! ❤️");
+};
   async function loadBlockedUsers() {
   const { data: { user } } = await supabaseClient.auth.getUser();
 
