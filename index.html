@@ -107,6 +107,22 @@ footer{text-align:center;color:#918891;font-size:13px;padding:35px 15px}
 let people = [];
   let myLatitude = null;
 let myLongitude = null;
+  async function loadMyLocation() {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  if (!user) return;
+
+  const { data, error } = await supabaseClient
+    .from("profiles")
+    .select("latitude, longitude")
+    .eq("id", user.id)
+    .single();
+
+  if (error || !data) return;
+
+  myLatitude = data.latitude;
+  myLongitude = data.longitude;
+  }
 // Remplace une URL d'image invalide par une image de secours.
 
 let filter="Tous",view="discover";const liked=new Set();
