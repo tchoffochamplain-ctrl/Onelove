@@ -1477,8 +1477,12 @@ document.getElementById("profileForm").onsubmit = async (e) => {
   );
 
   if (error) {
+  if (error.message.includes("Active ta position")) {
+    toast("📍 Active ta géolocalisation pour découvrir les membres près de toi.");
+  } else {
     toast("Erreur de recherche : " + error.message);
-    return;
+  }
+  return;
   }
 
   people = (data || []).map(p => {
