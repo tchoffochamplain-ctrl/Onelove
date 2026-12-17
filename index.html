@@ -1368,7 +1368,10 @@ document.getElementById("profileBtn").onclick = async () => {
     document.getElementById("city").value = data.city || "";
     document.getElementById("bio").value = data.bio || "";
   }
-
+document.getElementById("locationStatus").textContent =
+  data.latitude !== null && data.longitude !== null
+    ? "📍 Géolocalisation activée."
+    : "📍 Géolocalisation désactivée.";
   profileModal.classList.add("show");
 };
 
