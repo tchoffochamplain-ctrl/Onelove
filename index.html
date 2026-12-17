@@ -1473,6 +1473,13 @@ document.getElementById("profileForm").onsubmit = async (e) => {
 
   render();
     }
+    document.getElementById("distanceSearch").addEventListener("change", function() {
+  if (this.value === "") {
+    loadRealProfiles();
+  } else {
+    loadNearbyProfiles(this.value);
+  }
+});
 async function loadRealProfiles() {
   const { data: { user } } = await supabaseClient.auth.getUser();
   const { data, error } = await supabaseClient
