@@ -109,6 +109,15 @@ let people = [];
 
 let filter="Tous",view="discover";const liked=new Set();
 const profiles=document.getElementById("profiles"),notice=document.getElementById("notice");
+  document.getElementById("advancedSearchBtn").onclick = () => {
+  const filters = document.getElementById("filters");
+
+  if (filters.style.display === "none") {
+    filters.style.display = "flex";
+  } else {
+    filters.style.display = "none";
+  }
+};
 function toast(msg){notice.textContent=msg;notice.classList.add("show");setTimeout(()=>notice.classList.remove("show"),2600)}
   async function loadAdminReports(){
   const {data: isAdmin, error: adminError} =
