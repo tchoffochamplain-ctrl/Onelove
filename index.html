@@ -968,7 +968,12 @@ setInterval(updateMyPresence, 60000);
 
       <label>Ville</label>
       <input id="city" required>
-
+<button type="button" id="locationBtn" class="btn outline">
+  📍 Utiliser ma position
+</button>
+<p id="locationStatus" style="font-size:13px;color:#777;">
+  Ta position ne sera enregistrée qu'avec ton autorisation.
+</p>
       <label>Présentation</label>
       <textarea id="bio" maxlength="300"></textarea>
 <label>Ma photo de profil</label>
