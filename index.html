@@ -1481,7 +1481,10 @@ document.getElementById("profileForm").onsubmit = async (e) => {
 
   if (error) {
   if (error.message.includes("Active ta position")) {
-    toast("📍 Active ta géolocalisation pour découvrir les membres près de toi.");
+    toast("📍 Active ta position pour découvrir les membres près de toi.");
+    profileModal.classList.add("show");
+    document.getElementById("locationStatus").textContent =
+      "📍 Active ta position pour utiliser cette recherche.";
   } else {
     toast("Erreur de recherche : " + error.message);
   }
