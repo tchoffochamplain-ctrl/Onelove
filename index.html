@@ -1070,6 +1070,38 @@ const profileModal = document.getElementById("profileModal");
     status.textContent = "Autorise l'accès à ta position.";
   });
 };
+  document.getElementById("disableLocationBtn").onclick = async () => {
+  const confirmed = confirm(
+    "Veux-tu vraiment désactiver ta géolocalisation ?"
+  );
+
+  if (!confirmed) return;
+
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  if (!user) {
+    toast("Connecte-toi pour continuer.");
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("profiles")
+    .update({
+      latitude: null,
+      longitude: null
+    })
+    .eq("id", user.id);
+
+  if (error) {
+    toast("Erreur : " + error.message);
+    return;
+  }
+
+  document.getElementById("locationStatus").textContent =
+    "Géolocalisation désactivée.";
+
+  toast("Ta position a été supprimée ❤️");
+};
   async function loadBlockedUsers() {
   const { data: { user } } = await supabaseClient.auth.getUser();
 
