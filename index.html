@@ -801,7 +801,8 @@ render();
     admin:"Gestion des signalements des membres.",
     notifications:"Retrouvez les dernières activités sur votre compte."
   })[view];
-
+document.getElementById("adminActions").style.display =
+  view === "admin" ? "block" : "none";
   if(view==="admin"){
     loadAdminReports();
   }else if(view==="messages"){
