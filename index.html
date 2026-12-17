@@ -1445,6 +1445,7 @@ document.getElementById("profileForm").onsubmit = async (e) => {
   </script><script>
 async function loadRealProfiles() {
   const { data: { user } } = await supabaseClient.auth.getUser();
+  await loadMyLocation();
   const { data, error } = await supabaseClient
     .from("profiles")
     .select("id, display_name, birth_date, gender, country, city, avatar_url, latitude, longitude")
