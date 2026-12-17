@@ -1008,6 +1008,43 @@ setInterval(updateMyPresence, 60000);
   </div>
 <script>
 const profileModal = document.getElementById("profileModal");
+  document.getElementById("locationBtn").onclick = async () => {
+  const status = document.getElementById("locationStatus");
+
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  if (!user) {
+    toast("Connecte-toi pour continuer.");
+    return;
+  }
+
+  if (!navigator.geolocation) {
+    status.textContent = "Géolocalisation non disponible.";
+    return;
+  }
+
+  status.textContent = "Recherche de ta position...";
+
+  navigator.geolocation.getCurrentPosition(async (position) => {
+    const { latitude, longitude } = position.coords;
+
+    const { error } = await supabaseClient
+      .from("profiles")
+      .update({ latitude, longitude })
+      .eq("id", user.id);
+
+    if (error) {
+      status.textContent = "Erreur d'enregistrement.";
+      toast("Erreur : " + error.message);
+      return;
+    }
+
+    status.textContent = "Position enregistrée avec succès 📍";
+    toast("Géolocalisation activée !");
+  }, () => {
+    status.textContent = "Autorise l'accès à ta position.";
+  });
+};
   async function loadBlockedUsers() {
   const { data: { user } } = await supabaseClient.auth.getUser();
 
