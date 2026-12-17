@@ -53,6 +53,13 @@ footer{text-align:center;color:#918891;font-size:13px;padding:35px 15px}
   Recherche avancée 🔎
   </button>
   <div class="filters" id="filters">
+    <select id="distanceSearch" style="padding:12px;border-radius:10px;border:1px solid #ccc;width:100%;margin-bottom:12px;">
+  <option value="">Tous les profils</option>
+  <option value="10">À moins de 10 km</option>
+  <option value="25">À moins de 25 km</option>
+  <option value="50">À moins de 50 km</option>
+  <option value="100">À moins de 100 km</option>
+    </select>
     <input
   type="text"
   id="citySearch"
@@ -1427,6 +1434,45 @@ document.getElementById("profileForm").onsubmit = async (e) => {
   loadRealProfiles();
 };
   </script><script>
+    async function loadNearbyProfiles(radius) {
+  const { data, error } = await supabaseClient.rpc(
+    "find_nearby_profiles",
+    { p_radius_km: Number(radius) }
+  );
+
+  if (error) {
+    toast("Erreur de recherche : " + error.message);
+    return;
+  }
+
+  people = (data || []).map(p => {
+    const birth = new Date(p.birth_date);
+    const today = new Date();
+    let age = today.getFullYear() - birth.getFullYear();
+
+    if (
+      today.getMonth() < birth.getMonth() ||
+      (today.getMonth() === birth.getMonth() &&
+       today.getDate() < birth.getDate())
+    ) {
+      age--;
+    }
+
+    return {
+      id: p.id,
+      name: p.display_name || "Membre ONELOVE",
+      age: age,
+      gender: p.gender || "",
+      city: p.city || "",
+      country: p.country || "",
+      online: false,
+      img: p.avatar_url || "",
+      distance: p.distance_km
+    };
+  });
+
+  render();
+    }
 async function loadRealProfiles() {
   const { data: { user } } = await supabaseClient.auth.getUser();
   const { data, error } = await supabaseClient
