@@ -383,7 +383,73 @@ refuse.onclick = async () => {
     const status = document.createElement("p");
     status.textContent = "Statut : " + request.status;
 
-    card.append(title, name, plan, amount, status);
+    const approve = document.createElement("button");
+approve.textContent = "Approuver 👑";
+approve.onclick = async () => {
+  if (!confirm("As-tu vérifié et reçu le paiement Mobile Money ?")) return;
+
+  const months = request.plan === "1_mois" ? 1 :
+    request.plan === "3_mois" ? 3 : 12;
+
+  const start = new Date();
+  const expires = new Date(start);
+  const day = expires.getDate();
+
+  expires.setDate(1);
+  expires.setMonth(expires.getMonth() + months);
+  const lastDay = new Date(
+    expires.getFullYear(), expires.getMonth() + 1, 0
+  ).getDate();
+  expires.setDate(Math.min(day, lastDay));
+
+  const {error} = await supabaseClient
+    .from("premium_subscriptions")
+    .update({
+      status: "Actif",
+      started_at: start.toISOString(),
+      expires_at: expires.toISOString()
+    })
+    .eq("id", request.id);
+
+  if (error) {
+    toast("Erreur : " + error.message);
+    return;
+  }
+
+  const {error: profileError} = await supabaseClient
+    .from("profiles")
+    .update({is_premium: true})
+    .eq("id", request.user_id);
+
+  if (profileError) {
+    toast("Abonnement activé, mais profil non actualisé.");
+    return;
+  }
+
+  toast("Abonnement Premium activé ! 👑");
+  loadPremiumRequests();
+};
+
+const refuse = document.createElement("button");
+refuse.textContent = "Refuser";
+refuse.onclick = async () => {
+  if (!confirm("Refuser cette demande Premium ?")) return;
+
+  const {error} = await supabaseClient
+    .from("premium_subscriptions")
+    .update({status: "Annulé"})
+    .eq("id", request.id);
+
+  if (error) {
+    toast("Erreur : " + error.message);
+    return;
+  }
+
+  toast("Demande Premium refusée.");
+  loadPremiumRequests();
+};
+
+card.append(title, name, plan, amount, status, approve, refuse);
     profiles.appendChild(card);
   });
   }
