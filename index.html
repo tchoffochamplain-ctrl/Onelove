@@ -336,7 +336,7 @@ refuse.onclick = async () => {
 
   const {data: requests, error} = await supabaseClient
     .from("premium_subscriptions")
-    .select("id, user_id, plan, amount, status, created_at")
+    .select("id, user_id, plan, amount, status, created_at, payment_method, payment_reference")
     .eq("status", "En attente")
     .order("created_at", {ascending:false});
 
