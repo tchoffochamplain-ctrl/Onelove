@@ -1695,7 +1695,7 @@ async function loadRealProfiles() {
   const { data: { user } } = await supabaseClient.auth.getUser();
   const { data, error } = await supabaseClient
     .from("profiles")
-    .select("id, display_name, birth_date, gender, country, city, avatar_url, is_verified")
+    .select("id, display_name, birth_date, gender, country, city, avatar_url, is_verified, is_premium")
 .neq("id", user.id);
 
   if (error) {
