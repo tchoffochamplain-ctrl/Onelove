@@ -331,7 +331,7 @@ function render(){ const cityQuery = document.getElementById("citySearch").value
 if (!p.id.startsWith("demo")) {
   el.dataset.viewProfile = p.id;
   el.style.cursor = "pointer";
-};el.innerHTML=`<div class="photo"><img src="${p.img}" alt="Portrait de profil fictif" loading="lazy"><span class="badge ${p.online?'online':''}">${p.online?'● En ligne':'Profil'}</span></div><div class="card-info"><h2>${p.name}, ${p.age}</h2><p>⌖ ${p.city}, ${p.country}</p>
+};el.innerHTML=`<div class="photo"><img src="${p.img}" alt="Portrait de profil fictif" loading="lazy"><span class="badge ${p.online?'online':''}">${p.online?'● En ligne':'Profil'}</span></div><div class="card-info"> <h2>${p.name}, ${p.age} ${p.is_verified ? '<span class="verified-badge">✓</span>' : ''}</h2><p>⌖ ${p.city}, ${p.country}</p>
 ${p.distance !== undefined ? `<p>📍 À environ ${p.distance} km</p>` : ""} <div class="card-actions"><button class="skip" aria-label="Passer" data-skip="${p.id}">×</button><button class="like" aria-label="Aimer" data-like="${p.id}">${liked.has(p.id)?'♥ Aimé':'♥ J’aime'}</button><button class="report" data-report="${p.id}">Signaler</button></div></div>`;profiles.appendChild(el)});
   }  
   async function loadNotifications() {
