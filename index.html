@@ -804,8 +804,14 @@ if(error){toast("Erreur : "+error.message);return;}
 liked.delete(id);
 toast("Like retiré");
 }else{
-const {error}=await supabaseClient.from("likes").insert({from_user:user.id,to_user:id});
-if(error){toast("Erreur : "+error.message);return;}
+const {error}=await supabaseClient.from("likes").insert({from_user:user.id,to_user:id});if(error){
+  if(error.message.includes("Limite quotidienne atteinte")){
+    toast("Tu as atteint tes 10 Likes gratuits aujourd'hui. Passe à ONELOVE Premium ❤️");
+  } else {
+    toast("Erreur : "+error.message);
+  }
+  return;
+}
 liked.add(id);
 
 const { data: isMatch, error: matchError } =
