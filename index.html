@@ -1705,6 +1705,31 @@ document.getElementById("profileForm").onsubmit = async (e) => {
     loadNearbyProfiles(this.value);
   }
 });
+    function loadPremiumPage() {
+  document.getElementById("pageTitle").textContent = "ONELOVE PREMIUM 👑";
+  document.getElementById("pageSub").textContent = "Découvre une expérience de rencontre sans limites.";
+
+  document.getElementById("filters").style.display = "none";
+
+  profiles.innerHTML = `
+    <div class="empty">
+      <h2>Deviens membre Premium 👑</h2>
+      <p>❤️ Likes illimités</p>
+      <p>👀 Découvre qui aime ton profil</p>
+      <p>🚀 Boost ton profil</p>
+      <p>↩️ Annule un profil passé</p>
+      <p>💎 Badge Premium exclusif</p>
+      <p>🔎 Filtres de recherche avancés</p>
+
+      <h3>Nos abonnements</h3>
+      <p>1 mois : 1 500 FCFA</p>
+      <p>3 mois : 3 900 FCFA</p>
+      <p>12 mois : 12 000 FCFA</p>
+
+      <p>💳 Paiement Mobile Money bientôt disponible.</p>
+    </div>
+  `;
+    }
 async function loadRealProfiles() {
   const { data: { user } } = await supabaseClient.auth.getUser();
   const { data, error } = await supabaseClient
