@@ -254,7 +254,30 @@ deleteButton.dataset.deleteReport = report.id;
 
     const approve = document.createElement("button");
     approve.textContent = "Approuver";
+approve.onclick = async () => {
+  const { error: requestError } = await supabaseClient
+    .from("verification_requests")
+    .update({ status: "Approuvée" })
+    .eq("id", request.id);
 
+  if (requestError) {
+    toast("Erreur lors de l'approbation.");
+    return;
+  }
+
+  const { error: profileError } = await supabaseClient
+    .from("profiles")
+    .update({ is_verified: true })
+    .eq("id", request.user_id);
+
+  if (profileError) {
+    toast("Demande approuvée, mais profil non vérifié.");
+    return;
+  }
+
+  toast("Profil vérifié avec succès ! ❤️");
+  loadVerificationRequests();
+};
     const refuse = document.createElement("button");
     refuse.textContent = "Refuser";
 
