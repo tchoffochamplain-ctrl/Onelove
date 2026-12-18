@@ -280,7 +280,20 @@ approve.onclick = async () => {
 };
     const refuse = document.createElement("button");
     refuse.textContent = "Refuser";
+refuse.onclick = async () => {
+  const { error } = await supabaseClient
+    .from("verification_requests")
+    .update({ status: "Refusée" })
+    .eq("id", request.id);
 
+  if (error) {
+    toast("Erreur lors du refus.");
+    return;
+  }
+
+  toast("Demande refusée.");
+  loadVerificationRequests();
+};
     card.append(title, name, status, approve, refuse);
     profiles.appendChild(card);
   });
