@@ -1725,7 +1725,8 @@ async function loadRealProfiles() {
       country: p.country || "",
       online: false,
       img: p.avatar_url || "",
-is_verified: p.is_verified === true
+is_verified: p.is_verified === true,
+is_premium: p.is_premium === true
     };
   });
 const demoProfiles = [
