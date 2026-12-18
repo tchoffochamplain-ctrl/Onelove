@@ -680,6 +680,33 @@ async function sendChatMessage(matchId) {
   openChat(matchId);
   }
  document.addEventListener("click",async e=>{
+   const premiumButton = e.target.closest("[data-premium-plan]");
+if (premiumButton) {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  if (!user) {
+    toast("Connecte-toi pour demander Premium.");
+    return;
+  }
+
+  const plan = premiumButton.dataset.premiumPlan;
+  const { error } = await supabaseClient
+    .from("premium_subscriptions")
+    .insert({
+      user_id: user.id,
+      plan: plan,
+      amount: 1500,
+      status: "En attente"
+    });
+
+  if (error) {
+    toast("Erreur : " + error.message);
+    return;
+  }
+
+  toast("Demande Premium enregistrée ❤️");
+  return;
+}
     const report = e.target.closest("[data-report]");
 if(report){
   const id = report.dataset.report;
