@@ -822,14 +822,44 @@ if (premiumButton) {
   }
 
   const plan = premiumButton.dataset.premiumPlan;
-  const { error } = await supabaseClient
-    .from("premium_subscriptions")
-    .insert({
-      user_id: user.id,
-      plan: plan,
-      amount: 1500,
-      status: "En attente"
-    });
+  const plan = premiumButton.dataset.premiumPlan;
+
+const amounts = {
+  "1_mois": 1500,
+  "3_mois": 3900,
+  "12_mois": 12000
+};
+
+const paymentMethod = prompt(
+  "Choisis ton opérateur :\n1 - MTN Mobile Money\n2 - Orange Money"
+);
+
+if (paymentMethod !== "1" && paymentMethod !== "2") {
+  toast("Choix de paiement invalide.");
+  return;
+}
+
+const paymentReference = prompt(
+  "Entre la référence de ta transaction Mobile Money :"
+);
+
+if (!paymentReference || paymentReference.trim().length < 4) {
+  toast("Référence de paiement invalide.");
+  return;
+}
+
+const { error } = await supabaseClient
+  .from("premium_subscriptions")
+  .insert({
+    user_id: user.id,
+    plan: plan,
+    amount: amounts[plan],
+    payment_method: paymentMethod === "1"
+      ? "MTN Mobile Money"
+      : "Orange Money",
+    payment_reference: paymentReference.trim(),
+    status: "En attente"
+  });
 
   if (error) {
     toast("Erreur : " + error.message);
