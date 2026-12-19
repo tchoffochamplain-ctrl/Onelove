@@ -373,7 +373,9 @@ refuse.onclick = async () => {
     const name = document.createElement("p");
     name.textContent = "Membre : " +
       (member?.display_name || member?.username || "Sans nom");
-
+const phone = document.createElement("p");
+phone.textContent = "Téléphone : " +
+  (member?.phone || "Non renseigné");
     const plan = document.createElement("p");
     plan.textContent = "Formule : " + request.plan;
 
