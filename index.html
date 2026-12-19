@@ -352,7 +352,7 @@ refuse.onclick = async () => {
 
   const {data: members, error: memberError} = await supabaseClient
     .from("profiles")
-    .select("id, display_name, username")
+    .select("id, display_name, username, phone")
     .in("id", requests.map(r => r.user_id));
 
   if(memberError){
