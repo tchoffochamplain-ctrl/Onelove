@@ -379,6 +379,9 @@ refuse.onclick = async () => {
 
     const amount = document.createElement("p");
     amount.textContent = "Montant : " + request.amount + " FCFA";
+    const date = document.createElement("p");
+date.textContent = "Date de demande : " +
+  new Date(request.created_at).toLocaleString("fr-FR");
 const method = document.createElement("p");
 method.textContent = "Opérateur : " + request.payment_method;
 
