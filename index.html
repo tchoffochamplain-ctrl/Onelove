@@ -1964,6 +1964,13 @@ card.style.borderLeft = "5px solid " + (
   item.status === "Annulé" ? "gray" : "orange"
 );
     const details = document.createElement("p");
+    if (item.status === "Actif") {
+  const activeNotice = document.createElement("p");
+  activeNotice.textContent = "👑 Félicitations ! Ton abonnement Premium est actif.";
+  activeNotice.style.color = "green";
+  activeNotice.style.fontWeight = "bold";
+  card.appendChild(activeNotice);
+    }
     details.textContent =
   "Formule : " + item.plan +
   " | Montant : " + item.amount + " FCFA" +
