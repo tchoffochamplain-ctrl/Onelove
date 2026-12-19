@@ -1958,7 +1958,11 @@ document.getElementById("profileForm").onsubmit = async (e) => {
   data.forEach((item) => {
     const card = document.createElement("div");
     card.className = "empty";
-
+card.style.borderLeft = "5px solid " + (
+  item.status === "Actif" ? "green" :
+  item.status === "Expiré" ? "red" :
+  item.status === "Annulé" ? "gray" : "orange"
+);
     const details = document.createElement("p");
     details.textContent =
   "Formule : " + item.plan +
