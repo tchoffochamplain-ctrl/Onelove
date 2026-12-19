@@ -1972,14 +1972,23 @@ card.style.borderLeft = "5px solid " + (
   item.status === "Expiré" ? "red" :
   item.status === "Annulé" ? "gray" : "orange"
 );
-    const details = document.createElement("p");
-    if (item.status === "Actif") {
-  const activeNotice = document.createElement("p");
-  activeNotice.textContent = "👑 Félicitations ! Ton abonnement Premium est actif.";
-  activeNotice.style.color = "green";
-  activeNotice.style.fontWeight = "bold";
-  card.appendChild(activeNotice);
-    }
+    const daysLeft = item.expires_at
+  ? Math.max(0, Math.ceil(
+      (new Date(item.expires_at) - new Date()) / 86400000
+    ))
+  : null;
+
+details.textContent =
+  "Formule : " + item.plan +
+  " | Montant : " + item.amount + " FCFA" +
+  " | Statut : " + item.status +
+  " | Demande : " + new Date(item.created_at).toLocaleDateString("fr-FR") +
+  " | Expiration : " + (item.expires_at
+    ? new Date(item.expires_at).toLocaleDateString("fr-FR")
+    : "En attente de validation") +
+  (item.status === "Actif"
+    ? " | Jours restants : " + daysLeft
+    : "");
     details.textContent =
   "Formule : " + item.plan +
   " | Montant : " + item.amount + " FCFA" +
