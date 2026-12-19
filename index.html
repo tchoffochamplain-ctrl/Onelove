@@ -1933,7 +1933,7 @@ document.getElementById("profileForm").onsubmit = async (e) => {
   const { data: { user } } = await supabaseClient.auth.getUser();
 
   history.innerHTML = "<h3>Mon historique Premium 👑</h3>";
-
+history.innerHTML += "<p>Compte connecté : " + user.id + "</p>";
   if (!user) {
     history.textContent = "Connecte-toi pour voir ton historique.";
     return;
