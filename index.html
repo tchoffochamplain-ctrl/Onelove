@@ -1960,9 +1960,13 @@ document.getElementById("profileForm").onsubmit = async (e) => {
 
     const details = document.createElement("p");
     details.textContent =
-      "Formule : " + item.plan +
-      " | Montant : " + item.amount + " FCFA" +
-      " | Statut : " + item.status;
+  "Formule : " + item.plan +
+  " | Montant : " + item.amount + " FCFA" +
+  " | Statut : " + item.status +
+  " | Demande : " + new Date(item.created_at).toLocaleDateString("fr-FR") +
+  " | Expiration : " + (item.expires_at
+    ? new Date(item.expires_at).toLocaleDateString("fr-FR")
+    : "En attente de validation");
 
     card.appendChild(details);
     history.appendChild(card);
