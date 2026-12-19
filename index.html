@@ -1925,6 +1925,49 @@ document.getElementById("profileForm").onsubmit = async (e) => {
     <div id="premiumHistory"></div>
   `;
     }
+    async function loadPremiumHistory() {
+  const history = document.getElementById("premiumHistory");
+  if (!history) return;
+
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  history.innerHTML = "<h3>Mon historique Premium 👑</h3>";
+
+  if (!user) {
+    history.textContent = "Connecte-toi pour voir ton historique.";
+    return;
+  }
+
+  const { data, error } = await supabaseClient
+    .from("premium_subscriptions")
+    .select("plan, amount, status, started_at, expires_at, created_at")
+    .eq("user_id", user.id)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    history.textContent = "Erreur de chargement de l'historique.";
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    history.textContent = "Aucun abonnement pour le moment.";
+    return;
+  }
+
+  data.forEach((item) => {
+    const card = document.createElement("div");
+    card.className = "empty";
+
+    const details = document.createElement("p");
+    details.textContent =
+      "Formule : " + item.plan +
+      " | Montant : " + item.amount + " FCFA" +
+      " | Statut : " + item.status;
+
+    card.appendChild(details);
+    history.appendChild(card);
+  });
+    }
 async function loadRealProfiles() {
   const { data: { user } } = await supabaseClient.auth.getUser();
   const { data, error } = await supabaseClient
