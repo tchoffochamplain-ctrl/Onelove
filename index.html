@@ -1934,7 +1934,7 @@ document.getElementById("profileBtn").onclick = async () => {
     openModal(true);
     return;
   }
-
+await loadMyExistingMedia(user.id);
   const { data, error: profileError } = await supabaseClient
     .from("profiles")
     .select("*")
