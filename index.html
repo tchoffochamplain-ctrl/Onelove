@@ -1751,6 +1751,44 @@ if (mediaError) {
     }
 
     gallery.appendChild(element);
+    const { data: { user: currentUser } } =
+  await supabaseClient.auth.getUser();
+
+if (currentUser && currentUser.id === userId) {
+  const deleteButton = document.createElement("button");
+  deleteButton.textContent = "🗑️ Supprimer";
+  deleteButton.style.cssText =
+    "width:100%;padding:8px;background:#d32f2f;color:white;border:0;border-radius:8px;";
+
+  deleteButton.onclick = async () => {
+    if (!confirm("Supprimer définitivement ce média ?")) return;
+
+    const { error: storageError } = await supabaseClient.storage
+      .from("profile-media")
+      .remove([media.storage_path]);
+
+    if (storageError) {
+      toast("Erreur : " + storageError.message);
+      return;
+    }
+
+    const { error: deleteError } = await supabaseClient
+      .from("profile_media")
+      .delete()
+      .eq("id", media.id);
+
+    if (deleteError) {
+      toast("Erreur : " + deleteError.message);
+      return;
+    }
+
+    element.remove();
+    deleteButton.remove();
+    toast("Média supprimé avec succès.");
+  };
+
+  gallery.appendChild(deleteButton);
+}
   }
 }
 const blockButton = document.createElement("button");
