@@ -2123,6 +2123,13 @@ if (!boostError) {
     Number(boostedIds.has(a.id))
   );
 }
+  const boostedIds = new Set(
+  (boosts || []).map(b => b.profile_id)
+);
+
+people.forEach(p => {
+  p.is_boosted = boostedIds.has(p.id);
+});
 const demoProfiles = [
   {id:"demo1",name:"Amina",age:24,city:"Douala",country:"Cameroun",online:true,img:"",is_premium:true},
   {id:"demo2",name:"Sarah",age:26,city:"Yaoundé",country:"Cameroun",online:false,img:""},
