@@ -1736,7 +1736,11 @@ if (mediaError) {
         .from("profile-media")
         .createSignedUrl(media.storage_path, 3600);
 
-    if (signedError) continue;
+    if (signedError) {
+  console.error("Erreur galerie ONELOVE :", signedError);
+  toast("Erreur de chargement : " + signedError.message);
+  continue;
+    }
 
     const element = media.media_type === "video"
       ? document.createElement("video")
