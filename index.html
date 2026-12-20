@@ -1972,6 +1972,52 @@ if (media.media_type === "photo") {
 
   item.appendChild(setMainPhoto);
 }
+    const moveButtons = document.createElement("div");
+moveButtons.style.display = "flex";
+moveButtons.style.gap = "5px";
+
+const moveUp = document.createElement("button");
+moveUp.textContent = "⬆️ Monter";
+moveUp.style.flex = "1";
+
+const moveDown = document.createElement("button");
+moveDown.textContent = "⬇️ Descendre";
+moveDown.style.flex = "1";
+
+moveUp.disabled = index === 0;
+moveDown.disabled = index === mediaList.length - 1;
+
+async function changeOrder(otherIndex) {
+  const other = mediaList[otherIndex];
+
+  const { error: firstError } = await supabaseClient
+    .from("profile_media")
+    .update({ display_order: other.display_order })
+    .eq("id", media.id);
+
+  if (firstError) {
+    toast("Erreur : " + firstError.message);
+    return;
+  }
+
+  const { error: secondError } = await supabaseClient
+    .from("profile_media")
+    .update({ display_order: media.display_order })
+    .eq("id", other.id);
+
+  if (secondError) {
+    toast("Erreur : " + secondError.message);
+    return;
+  }
+
+  await loadMyExistingMedia(userId);
+}
+
+moveUp.onclick = () => changeOrder(index - 1);
+moveDown.onclick = () => changeOrder(index + 1);
+
+moveButtons.append(moveUp, moveDown);
+item.appendChild(moveButtons);
     item.append(preview, remove);
     container.appendChild(item);
   }
