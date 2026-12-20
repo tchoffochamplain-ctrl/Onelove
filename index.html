@@ -1867,7 +1867,14 @@ document.getElementById("logoutBtn").onclick = async () => {
     container.textContent = "Aucun média enregistré.";
     return;
   }
-
+for (let i = 0; i < mediaList.length; i++) {
+  if (mediaList[i].display_order !== i) {
+    await supabaseClient
+      .from("profile_media")
+      .update({ display_order: i })
+      .eq("id", mediaList[i].id);
+  }
+}
   for (const media of mediaList) {
     const { data, error: urlError } = await supabaseClient.storage
       .from("profile-media")
