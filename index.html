@@ -1845,6 +1845,87 @@ document.getElementById("logoutBtn").onclick = async () => {
   toast("Déconnexion réussie !");
   location.reload();
 };
+  async function loadMyExistingMedia(userId) {
+  const container = document.getElementById("myExistingMedia");
+  container.innerHTML = "<p>Chargement de tes médias...</p>";
+
+  const { data: mediaList, error } = await supabaseClient
+    .from("profile_media")
+    .select("id, storage_path, media_type")
+    .eq("profile_id", userId)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    container.textContent = "Erreur : " + error.message;
+    return;
+  }
+
+  container.innerHTML = "";
+
+  if (!mediaList || mediaList.length === 0) {
+    container.textContent = "Aucun média enregistré.";
+    return;
+  }
+
+  for (const media of mediaList) {
+    const { data, error: urlError } = await supabaseClient.storage
+      .from("profile-media")
+      .createSignedUrl(media.storage_path, 3600);
+
+    if (urlError) {
+      console.error(urlError);
+      continue;
+    }
+
+    const item = document.createElement("div");
+
+    const preview = media.media_type === "video"
+      ? document.createElement("video")
+      : document.createElement("img");
+
+    preview.src = data.signedUrl;
+    preview.style.cssText =
+      "width:100%;height:130px;object-fit:cover;border-radius:10px;";
+
+    if (media.media_type === "video") {
+      preview.controls = true;
+    }
+
+    const remove = document.createElement("button");
+    remove.textContent = "🗑️ Supprimer";
+    remove.style.cssText =
+      "width:100%;padding:8px;margin-top:5px;background:#d32f2f;color:white;border:0;border-radius:8px;";
+
+    remove.onclick = async () => {
+      if (!confirm("Supprimer définitivement ce média ?")) return;
+
+      const { error: storageError } = await supabaseClient.storage
+        .from("profile-media")
+        .remove([media.storage_path]);
+
+      if (storageError) {
+        toast("Erreur : " + storageError.message);
+        return;
+      }
+
+      const { error: dbError } = await supabaseClient
+        .from("profile_media")
+        .delete()
+        .eq("id", media.id);
+
+      if (dbError) {
+        toast("Erreur : " + dbError.message);
+        return;
+      }
+
+      item.remove();
+      toast("Média supprimé avec succès.");
+    };
+
+    item.append(preview, remove);
+    container.appendChild(item);
+  }
+  }
 document.getElementById("profileBtn").onclick = async () => {
   const { data: { user }, error } = await supabaseClient.auth.getUser();
 
