@@ -2002,7 +2002,7 @@ async function changeOrder(otherIndex) {
 
   const { error: secondError } = await supabaseClient
     .from("profile_media")
-    .update({ display_order: media.display_order })
+    .update({ display_order: index })
     .eq("id", other.id);
 
   if (secondError) {
