@@ -1361,6 +1361,26 @@ setInterval(updateMyPresence, 60000);
   id="avatar"
   accept="image/png, image/jpeg, image/webp"
 >
+      <hr>
+
+<h3>📸 Ma galerie ONELOVE</h3>
+<p>Ajoute tes photos et vidéos pour présenter ton univers.</p>
+
+<label>Mes photos et vidéos</label>
+<input
+  type="file"
+  id="profileMediaFiles"
+  accept="image/*,video/*"
+  multiple
+>
+
+<div id="profileMediaPreview"
+     style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0;">
+</div>
+
+<button type="button" id="uploadProfileMedia" class="btn primary">
+  📤 Téléverser mes médias
+</button>
       <button class="btn primary" type="submit">
         Enregistrer mon profil
       </button>
