@@ -1912,6 +1912,56 @@ phone: document.getElementById("phone").value.trim()
     loadNearbyProfiles(this.value);
   }
 });
+    async function loadReceivedLikes() {
+  profiles.innerHTML = "<p>Chargement des Likes...</p>";
+
+  const { data, error } = await supabaseClient
+    .rpc("get_my_received_likes");
+
+  if (error) {
+    profiles.innerHTML = `
+      <div class="empty">
+        <h2>👑 Fonction Premium</h2>
+        <p>${error.message}</p>
+        <button class="btn" data-view="premium">Découvrir Premium</button>
+      </div>`;
+    return;
+  }
+
+  profiles.innerHTML = "";
+
+  if (!data || data.length === 0) {
+    profiles.innerHTML = `
+      <div class="empty">
+        <h2>❤️ Aucun Like reçu pour le moment</h2>
+        <p>Les personnes qui aimeront ton profil apparaîtront ici.</p>
+      </div>`;
+    return;
+  }
+
+  data.forEach(member => {
+    const card = document.createElement("article");
+    card.className = "card";
+    card.dataset.viewProfile = member.profile_id;
+
+    const photo = document.createElement("img");
+    photo.src = member.avatar_url || "";
+    photo.alt = "Photo du membre";
+
+    const name = document.createElement("h2");
+    name.textContent = member.display_name || "Membre ONELOVE";
+
+    const city = document.createElement("p");
+    city.textContent = "📍 " + (member.city || "Ville non renseignée");
+
+    const button = document.createElement("button");
+    button.className = "btn primary";
+    button.textContent = "Consulter le profil";
+
+    card.append(photo, name, city, button);
+    profiles.appendChild(card);
+  });
+    }
     function loadPremiumPage() {
   document.getElementById("pageTitle").textContent = "ONELOVE PREMIUM 👑";
   document.getElementById("pageSub").textContent = "Découvre une expérience de rencontre sans limites.";
