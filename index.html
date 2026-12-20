@@ -1798,6 +1798,90 @@ document.getElementById("closeProfile").onclick = () => {
   profileModal.classList.remove("show");
 };
 
+  const mediaInput = document.getElementById("profileMediaFiles");
+const mediaPreview = document.getElementById("profileMediaPreview");
+
+mediaInput.addEventListener("change", () => {
+  mediaPreview.innerHTML = "";
+
+  Array.from(mediaInput.files).forEach(file => {
+    const url = URL.createObjectURL(file);
+
+    const element = file.type.startsWith("video/")
+      ? document.createElement("video")
+      : document.createElement("img");
+
+    element.src = url;
+    element.style.cssText =
+      "width:100%;height:110px;object-fit:cover;border-radius:10px;";
+
+    if (element.tagName === "VIDEO") {
+      element.controls = true;
+    }
+
+    mediaPreview.appendChild(element);
+  });
+});
+
+document.getElementById("uploadProfileMedia").onclick = async () => {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  if (!user) {
+    toast("Connecte-toi d'abord.");
+    return;
+  }
+
+  const files = Array.from(mediaInput.files);
+
+  if (!files.length) {
+    toast("Sélectionne d'abord des photos ou vidéos.");
+    return;
+  }
+
+  for (const file of files) {
+    const isVideo = file.type.startsWith("video/");
+    const isImage = file.type.startsWith("image/");
+
+    if (!isVideo && !isImage) {
+      toast("Format de fichier non accepté.");
+      return;
+    }
+
+    if (file.size > (isVideo ? 50 : 10) * 1024 * 1024) {
+      toast("Photo : maximum 10 Mo. Vidéo : maximum 50 Mo.");
+      return;
+    }
+
+    const extension = file.name.split(".").pop();
+    const path = user.id + "/" + crypto.randomUUID() + "." + extension;
+
+    const { error: uploadError } = await supabaseClient.storage
+      .from("profile-media")
+      .upload(path, file);
+
+    if (uploadError) {
+      toast("Erreur : " + uploadError.message);
+      return;
+    }
+
+    const { error: saveError } = await supabaseClient
+      .from("profile_media")
+      .insert({
+        profile_id: user.id,
+        storage_path: path,
+        media_type: isVideo ? "video" : "photo"
+      });
+
+    if (saveError) {
+      toast("Erreur d'enregistrement : " + saveError.message);
+      return;
+    }
+  }
+
+  toast("Tes médias ont été téléversés avec succès ❤️");
+  mediaInput.value = "";
+  mediaPreview.innerHTML = "";
+};
 document.getElementById("profileForm").onsubmit = async (e) => {
   e.preventDefault();
 
