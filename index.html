@@ -1875,7 +1875,8 @@ for (let i = 0; i < mediaList.length; i++) {
       .eq("id", mediaList[i].id);
   }
 }
-  for (const media of mediaList) {
+  for (let index = 0; index < mediaList.length; index++) {
+  const media = mediaList[index];
     const { data, error: urlError } = await supabaseClient.storage
       .from("profile-media")
       .createSignedUrl(media.storage_path, 3600);
