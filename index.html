@@ -1921,7 +1921,48 @@ document.getElementById("logoutBtn").onclick = async () => {
       item.remove();
       toast("Média supprimé avec succès.");
     };
+if (media.media_type === "photo") {
+  const setMainPhoto = document.createElement("button");
+  setMainPhoto.textContent = "⭐ Définir comme photo de profil";
+  setMainPhoto.style.cssText =
+    "width:100%;padding:8px;margin-top:5px;background:#1976d2;color:white;border:0;border-radius:8px;";
 
+  setMainPhoto.onclick = async () => {
+    const response = await fetch(data.signedUrl);
+    const blob = await response.blob();
+
+    const extension = media.storage_path.split(".").pop();
+    const newPath = userId + "/" + crypto.randomUUID() + "." + extension;
+
+    const { error: uploadError } = await supabaseClient.storage
+      .from("Avatars")
+      .upload(newPath, blob, { contentType: blob.type });
+
+    if (uploadError) {
+      toast("Erreur : " + uploadError.message);
+      return;
+    }
+
+    const { data: publicData } = supabaseClient.storage
+      .from("Avatars")
+      .getPublicUrl(newPath);
+
+    const { error: updateError } = await supabaseClient
+      .from("profiles")
+      .update({ avatar_url: publicData.publicUrl })
+      .eq("id", userId);
+
+    if (updateError) {
+      toast("Erreur : " + updateError.message);
+      return;
+    }
+
+    toast("Photo principale mise à jour avec succès ❤️");
+    loadRealProfiles();
+  };
+
+  item.appendChild(setMainPhoto);
+}
     item.append(preview, remove);
     container.appendChild(item);
   }
