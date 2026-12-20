@@ -1853,7 +1853,8 @@ document.getElementById("logoutBtn").onclick = async () => {
     .from("profile_media")
     .select("id, storage_path, media_type")
     .eq("profile_id", userId)
-    .order("created_at", { ascending: false });
+    .order("display_order", { ascending: true })
+.order("created_at", { ascending: false });
 
   if (error) {
     container.textContent = "Erreur : " + error.message;
