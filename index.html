@@ -2110,6 +2110,19 @@ is_verified: p.is_verified === true,
 is_premium: p.is_premium === true
     };
   });
+  const { data: boosts, error: boostError } =
+  await supabaseClient.rpc("get_active_profile_boosts");
+
+if (!boostError) {
+  const boostedIds = new Set(
+    (boosts || []).map(b => b.profile_id)
+  );
+
+  people.sort((a, b) =>
+    Number(boostedIds.has(b.id)) -
+    Number(boostedIds.has(a.id))
+  );
+}
 const demoProfiles = [
   {id:"demo1",name:"Amina",age:24,city:"Douala",country:"Cameroun",online:true,img:"",is_premium:true},
   {id:"demo2",name:"Sarah",age:26,city:"Yaoundé",country:"Cameroun",online:false,img:""},
