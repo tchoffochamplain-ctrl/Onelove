@@ -823,6 +823,20 @@ async function sendChatMessage(matchId) {
   openChat(matchId);
   }
  document.addEventListener("click",async e=>{
+   const boostButton = e.target.closest("[data-boost-profile]");
+
+if (boostButton) {
+  const { data, error } = await supabaseClient
+    .rpc("boost_my_profile");
+
+  if (error) {
+    toast(error.message);
+    return;
+  }
+
+  toast("🚀 Ton profil est boosté pendant 24 heures !");
+  return;
+}
    const premiumButton = e.target.closest("[data-premium-plan]");
 if (premiumButton) {
   const { data: { user } } = await supabaseClient.auth.getUser();
