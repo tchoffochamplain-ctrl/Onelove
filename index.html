@@ -1734,6 +1734,7 @@ if (mediaError) {
 } else if (!mediaList || mediaList.length === 0) {
   gallery.innerHTML += "<p>Aucun média pour le moment.</p>";
 } else {
+  const galleryPhotos = [];
   for (const media of mediaList) {
     const { data: signedData, error: signedError } =
       await supabaseClient.storage
