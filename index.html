@@ -1756,6 +1756,7 @@ if (mediaError) {
       "width:100%;height:150px;object-fit:cover;border-radius:10px;";
 element.style.cursor = "pointer";
     if (media.media_type === "photo") {
+      galleryPhotos.push(signedData.signedUrl);
   element.onclick = () => {
     window.open(signedData.signedUrl, "_blank");
   };
