@@ -1720,9 +1720,9 @@ document.addEventListener("click", async e => {
   bio.textContent = profile.bio || "Aucune présentation disponible.";
   const { data: mediaList, error: mediaError } = await supabaseClient
   .from("profile_media")
-  .select("id, storage_path, media_type")
+  .select("id, storage_path, media_type, display_order")
   .eq("profile_id", userId)
-  .order("created_at", { ascending: false });
+  .order("display_order", { ascending: true });
 
 const gallery = document.createElement("div");
 gallery.innerHTML = "<h3>📸 Galerie photos et vidéos</h3>";
