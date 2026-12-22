@@ -981,7 +981,7 @@ callScreen.style.display = "none";
     toast("Impossible de lancer l'appel : " + error.message);
     return;
   }
-
+activeCallSessionId = callRecord.id;
   toast(mode === "audio"
     ? "Demande d'appel audio envoyée 📞"
     : "Demande d'appel vidéo envoyée 🎥");
