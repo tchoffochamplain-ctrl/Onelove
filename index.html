@@ -1444,6 +1444,13 @@ async function startCallRealtime() {
         if (error) {
           toast("Erreur de réponse à l'appel.");
         }
+                if (!error && accepted) {
+          await connectOneLoveRoom(
+            call.match_id,
+            call.caller_id,
+            call.call_type
+          );
+                }
       }
     )
     .on(
