@@ -831,6 +831,36 @@ async function sendChatMessage(matchId) {
 
   openChat(matchId);
   }
+  async function startOneLoveCall(matchId, otherUserId, mode) {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+
+  if (!user) {
+    toast("Connecte-toi pour appeler.");
+    return;
+  }
+
+  const roomName = "onelove_match_" + matchId;
+
+  const { error } = await supabaseClient
+    .from("call_sessions")
+    .insert({
+      match_id: matchId,
+      caller_id: user.id,
+      callee_id: otherUserId,
+      call_type: mode,
+      room_name: roomName,
+      status: "ringing"
+    });
+
+  if (error) {
+    toast("Impossible de lancer l'appel : " + error.message);
+    return;
+  }
+
+  toast(mode === "audio"
+    ? "Demande d'appel audio envoyée 📞"
+    : "Demande d'appel vidéo envoyée 🎥");
+  }
  document.addEventListener("click",async e=>{
    const boostButton = e.target.closest("[data-boost-profile]");
 
