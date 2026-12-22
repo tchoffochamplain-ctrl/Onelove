@@ -1554,6 +1554,7 @@ async function startCallRealtime() {
       },
       async (payload) => {
         if (payload.new.status === "accepted") {
+          activeCallSessionId = payload.new.id;
           toast("Ton appel a été accepté ❤️");
                     await connectOneLoveRoom(
             payload.new.match_id,
