@@ -991,7 +991,15 @@ activeCallSessionId = callRecord.id;
     await activeCallRoom.disconnect();
     activeCallRoom = null;
   }
+if (activeCallSessionId) {
+  const { error } = await supabaseClient
+    .from("call_sessions")
+    .update({ status: "ended" })
+    .eq("id", activeCallSessionId);
 
+  if (error) console.error(error);
+  activeCallSessionId = null;
+}
   document.getElementById("remoteCallMedia").innerHTML = "";
   document.getElementById("localCallMedia").innerHTML = "";
   document.getElementById("callAudioContainer").innerHTML = "";
