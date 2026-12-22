@@ -964,16 +964,18 @@ callScreen.style.display = "none";
 
   const roomName = "onelove_match_" + matchId;
 
-  const { error } = await supabaseClient
-    .from("call_sessions")
-    .insert({
-      match_id: matchId,
-      caller_id: user.id,
-      callee_id: otherUserId,
-      call_type: mode,
-      room_name: roomName,
-      status: "ringing"
-    });
+  const { data: callRecord, error } = await supabaseClient
+  .from("call_sessions")
+  .insert({
+    match_id: matchId,
+    caller_id: user.id,
+    callee_id: otherUserId,
+    call_type: mode,
+    room_name: roomName,
+    status: "ringing"
+  })
+  .select("id")
+  .single();
 
   if (error) {
     toast("Impossible de lancer l'appel : " + error.message);
