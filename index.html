@@ -865,41 +865,95 @@ async function sendChatMessage(matchId) {
   let activeCallRoom = null;
 
 async function connectOneLoveRoom(matchId, otherUserId, mode) {
-  const { data, error } = await supabaseClient.functions.invoke(
-    "clever-api",
-    {
-      body: {
-        matchId: matchId,
-        otherUserId: otherUserId,
-        mode: mode
+async function connectOneLoveRoom(matchId, otherUserId, mode) {
+const { data, error } = await supabaseClient.functions.invoke(
+"clever-api",
+{
+body: {
+matchId: matchId,
+otherUserId: otherUserId,
+mode: mode
+}
+}
+);
+
+if (error || !data || !data.token) {
+toast("Impossible de préparer la connexion LiveKit.");
+console.error(error || data);
+return;
+}
+
+const callScreen = document.getElementById("oneLoveCallScreen");
+const remoteContainer = document.getElementById("remoteCallMedia");
+const localContainer = document.getElementById("localCallMedia");
+const audioContainer = document.getElementById("callAudioContainer");
+const callTitle = document.getElementById("oneLoveCallTitle");
+
+remoteContainer.innerHTML = "";
+localContainer.innerHTML = "";
+audioContainer.innerHTML = "";
+
+callTitle.textContent = mode === "video"
+? "Appel vidéo ONELOVE ❤️"
+: "Appel audio ONELOVE ❤️";
+
+callScreen.style.display = "block";
+localContainer.parentElement.style.display =
+mode === "video" ? "block" : "none";
+
+const room = new LivekitClient.Room();
+activeCallRoom = room;
+
+room.on(
+LivekitClient.RoomEvent.TrackSubscribed,
+(track, publication, participant) => {
+const element = track.attach();
+
+  if (track.kind === "audio") {
+    audioContainer.appendChild(element);
+  } else {
+    element.style.width = "100%";
+    element.style.maxHeight = "65vh";
+    element.style.borderRadius = "15px";
+    element.autoplay = true;
+    element.playsInline = true;
+    remoteContainer.appendChild(element);
+  }
+}
+
+);
+
+try {
+await room.connect(data.serverUrl, data.token);
+
+await room.localParticipant.setMicrophoneEnabled(true);
+
+if (mode === "video") {
+  await room.localParticipant.setCameraEnabled(true);
+
+  room.localParticipant.videoTrackPublications.forEach(
+    (publication) => {
+      if (publication.track) {
+        const video = publication.track.attach();
+        video.style.width = "100%";
+        video.style.borderRadius = "15px";
+        video.autoplay = true;
+        video.playsInline = true;
+        localContainer.appendChild(video);
       }
     }
   );
+}
 
-  if (error || !data || !data.token) {
-    toast("Impossible de préparer la connexion LiveKit.");
-    console.error(error || data);
-    return;
-  }
+toast("Connexion à l'appel réussie ❤️");
 
-  const room = new LivekitClient.Room();
-  activeCallRoom = room;
-
-  try {
-    await room.connect(data.serverUrl, data.token);
-    await room.localParticipant.setMicrophoneEnabled(true);
-
-    if (mode === "video") {
-      await room.localParticipant.setCameraEnabled(true);
-    }
-
-    toast("Connexion à l'appel réussie ❤️");
-  } catch (error) {
-    console.error(error);
-    toast("Impossible de connecter le micro ou la caméra.");
-    await room.disconnect();
-    activeCallRoom = null;
-  }
+} catch (error) {
+console.error(error);
+toast("Impossible de connecter le micro ou la caméra.");
+await room.disconnect();
+activeCallRoom = null;
+callScreen.style.display = "none";
+}
 }
   async function startOneLoveCall(matchId, otherUserId, mode) {
   const { data: { user } } = await supabaseClient.auth.getUser();
