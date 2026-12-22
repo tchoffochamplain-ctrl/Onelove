@@ -1448,6 +1448,7 @@ document.getElementById("saveNewPassword").onclick = async () => {
 };
     if (event === "SIGNED_IN") {
     setTimeout(() => startNotificationRealtime(), 0);
+      setTimeout(() => startCallRealtime(), 0);
   }
 
   if (event === "SIGNED_OUT") {
