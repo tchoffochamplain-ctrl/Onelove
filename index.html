@@ -848,6 +848,45 @@ async function sendChatMessage(matchId) {
 
   openChat(matchId);
   }
+  let activeCallRoom = null;
+
+async function connectOneLoveRoom(matchId, otherUserId, mode) {
+  const { data, error } = await supabaseClient.functions.invoke(
+    "clever-api",
+    {
+      body: {
+        matchId: matchId,
+        otherUserId: otherUserId,
+        mode: mode
+      }
+    }
+  );
+
+  if (error || !data || !data.token) {
+    toast("Impossible de préparer la connexion LiveKit.");
+    console.error(error || data);
+    return;
+  }
+
+  const room = new LivekitClient.Room();
+  activeCallRoom = room;
+
+  try {
+    await room.connect(data.serverUrl, data.token);
+    await room.localParticipant.setMicrophoneEnabled(true);
+
+    if (mode === "video") {
+      await room.localParticipant.setCameraEnabled(true);
+    }
+
+    toast("Connexion à l'appel réussie ❤️");
+  } catch (error) {
+    console.error(error);
+    toast("Impossible de connecter le micro ou la caméra.");
+    await room.disconnect();
+    activeCallRoom = null;
+  }
+}
   async function startOneLoveCall(matchId, otherUserId, mode) {
   const { data: { user } } = await supabaseClient.auth.getUser();
 
