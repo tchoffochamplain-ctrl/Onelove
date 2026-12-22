@@ -1535,6 +1535,7 @@ async function startCallRealtime() {
           toast("Erreur de réponse à l'appel.");
         }
                 if (!error && accepted) {
+                  activeCallSessionId = call.id;
           await connectOneLoveRoom(
             call.match_id,
             call.caller_id,
