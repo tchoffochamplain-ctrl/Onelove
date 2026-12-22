@@ -1464,6 +1464,11 @@ async function startCallRealtime() {
       async (payload) => {
         if (payload.new.status === "accepted") {
           toast("Ton appel a été accepté ❤️");
+                    await connectOneLoveRoom(
+            payload.new.match_id,
+            payload.new.callee_id,
+            payload.new.call_type
+          );
         } else if (payload.new.status === "declined") {
           toast("Ton appel a été refusé.");
         }
