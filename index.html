@@ -1168,6 +1168,24 @@ document.getElementById("adminActions").style.display =
 const modal=document.getElementById("modalBack");
 function openModal(login){document.getElementById("modalTitle").textContent=login?"Content de vous revoir !":"Rejoignez ONELOVE";document.getElementById("modalText").textContent=login?"Connectez-vous pour retrouver votre espace.":"Créez votre compte pour commencer à faire des rencontres.";document.getElementById("submitAuth").textContent=login?"Se connecter":"Créer mon compte";modal.classList.add("show")}
 document.getElementById("signupBtn").onclick=()=>openModal(false);document.getElementById("loginBtn").onclick=()=>openModal(true);document.getElementById("profileBtn").onclick=()=>openModal(false);document.getElementById("closeModal").onclick=()=>modal.classList.remove("show");modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("show")});
+  document.getElementById("forgotPasswordBtn").onclick = async () => {
+  const email = document.getElementById("contact").value.trim();
+
+  if (!email || !email.includes("@")) {
+    toast("Entre d'abord ton adresse e-mail.");
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+    redirectTo: "https://onelove-africa.vercel.app"
+  });
+
+  if (error) {
+    toast("Erreur : " + error.message);
+  } else {
+    toast("Lien envoyé ! Vérifie ta boîte e-mail.");
+  }
+};
 document.getElementById("authForm").onsubmit = async (e) => {
   e.preventDefault();
 
