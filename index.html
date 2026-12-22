@@ -146,6 +146,20 @@ footer{text-align:center;color:#918891;font-size:13px;padding:35px 15px}
   </div>
 </div>
 <div class="notice" id="notice" role="status"></div>
+  <div id="passwordRecoveryPage" style="display:none;position:fixed;inset:0;background:white;z-index:99999;padding:25px;overflow:auto;">
+  <h2>Nouveau mot de passe ❤️</h2>
+  <p>Choisis ton nouveau mot de passe.</p>
+
+  <label for="newPassword">Nouveau mot de passe</label>
+  <input id="newPassword" type="password" minlength="8" placeholder="8 caractères minimum">
+
+  <label for="confirmNewPassword">Confirmer le mot de passe</label>
+  <input id="confirmNewPassword" type="password" minlength="8" placeholder="Répète ton mot de passe">
+
+  <button id="saveNewPassword" class="btn primary" type="button">
+    Enregistrer le nouveau mot de passe
+  </button>
+  </div>
 <script>
 let people = [];
   let myLatitude = null;
