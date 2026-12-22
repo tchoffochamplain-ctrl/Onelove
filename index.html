@@ -1320,6 +1320,68 @@ async function startNotificationRealtime() {
 }
 
 startNotificationRealtime();
+  let callRealtimeChannel = null;
+
+async function startCallRealtime() {
+  const { data: { user } } = await supabaseClient.auth.getUser();
+  if (!user) return;
+
+  if (callRealtimeChannel) {
+    await supabaseClient.removeChannel(callRealtimeChannel);
+  }
+
+  callRealtimeChannel = supabaseClient
+    .channel("calls-" + user.id)
+    .on(
+      "postgres_changes",
+      {
+        event: "INSERT",
+        schema: "public",
+        table: "call_sessions",
+        filter: "callee_id=eq." + user.id
+      },
+      async (payload) => {
+        const call = payload.new;
+
+        if (call.status !== "ringing") return;
+
+        const accepted = confirm(
+          call.call_type === "video"
+            ? "🎥 Appel vidéo entrant. Accepter ?"
+            : "📞 Appel audio entrant. Accepter ?"
+        );
+
+        const { error } = await supabaseClient
+          .from("call_sessions")
+          .update({ status: accepted ? "accepted" : "declined" })
+          .eq("id", call.id)
+          .eq("status", "ringing");
+
+        if (error) {
+          toast("Erreur de réponse à l'appel.");
+        }
+      }
+    )
+    .on(
+      "postgres_changes",
+      {
+        event: "UPDATE",
+        schema: "public",
+        table: "call_sessions",
+        filter: "caller_id=eq." + user.id
+      },
+      (payload) => {
+        if (payload.new.status === "accepted") {
+          toast("Ton appel a été accepté ❤️");
+        } else if (payload.new.status === "declined") {
+          toast("Ton appel a été refusé.");
+        }
+      }
+    )
+    .subscribe();
+}
+
+startCallRealtime();
   setInterval(async () => {
   const { data: { user } } = await supabaseClient.auth.getUser();
 
