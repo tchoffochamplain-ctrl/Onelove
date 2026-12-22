@@ -863,7 +863,7 @@ async function sendChatMessage(matchId) {
   openChat(matchId);
   }
   let activeCallRoom = null;
-
+let activeCallSessionId = null;
 async function connectOneLoveRoom(matchId, otherUserId, mode) {
 const { data, error } = await supabaseClient.functions.invoke(
 "clever-api",
