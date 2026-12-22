@@ -774,6 +774,7 @@ if (chatProfileError) {
 </div>
 <button onclick="showChatProfile('${viewedUserId}')">
   Voir le profil ❤️
+  </button>
   <div style="display:flex;gap:10px;margin:15px 0">
   <button onclick="startOneLoveCall('${matchId}','${otherUserId}','audio')">
     📞 Appel audio
@@ -782,7 +783,6 @@ if (chatProfileError) {
     🎥 Appel vidéo
   </button>
 </div>
-</button>
       <div style="max-height:350px;overflow-y:auto;margin:15px 0">
         ${messages.map(m => `
           <p style="padding:10px;border-radius:10px;background:${m.sender_id === user.id ? '#fce4ec' : '#eee'}">
