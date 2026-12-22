@@ -984,6 +984,19 @@ callScreen.style.display = "none";
     ? "Demande d'appel audio envoyée 📞"
     : "Demande d'appel vidéo envoyée 🎥");
   }
+  document.getElementById("hangupCallBtn").onclick = async () => {
+  if (activeCallRoom) {
+    await activeCallRoom.disconnect();
+    activeCallRoom = null;
+  }
+
+  document.getElementById("remoteCallMedia").innerHTML = "";
+  document.getElementById("localCallMedia").innerHTML = "";
+  document.getElementById("callAudioContainer").innerHTML = "";
+  document.getElementById("oneLoveCallScreen").style.display = "none";
+
+  toast("Appel terminé.");
+};
  document.addEventListener("click",async e=>{
    const boostButton = e.target.closest("[data-boost-profile]");
 
