@@ -1456,7 +1456,10 @@ document.getElementById("saveNewPassword").onclick = async () => {
       supabaseClient.removeChannel(notificationChannel);
       notificationChannel = null;
     }
-
+if (callRealtimeChannel) {
+  supabaseClient.removeChannel(callRealtimeChannel);
+  callRealtimeChannel = null;
+}
     const badge = document.getElementById("notificationCount");
     if (badge) badge.textContent = "";
   }
