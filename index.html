@@ -1461,7 +1461,7 @@ async function startCallRealtime() {
         table: "call_sessions",
         filter: "caller_id=eq." + user.id
       },
-      (payload) => {
+      async (payload) => {
         if (payload.new.status === "accepted") {
           toast("Ton appel a été accepté ❤️");
         } else if (payload.new.status === "declined") {
