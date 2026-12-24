@@ -177,6 +177,16 @@ footer{text-align:center;color:#918891;font-size:13px;padding:35px 15px}
     Enregistrer le nouveau mot de passe
   </button>
   </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+var SUPABASE_URL = "https://njxlqdcqhfgrntfpvrlx.supabase.co";
+var SUPABASE_KEY = "sb_publishable_D-aEFk0ZbcJeC0XPt97Qyg_MBM977TH";
+
+var supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+</script>
 <script>
 let people = [];
   let myLatitude = null;
