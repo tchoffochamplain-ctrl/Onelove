@@ -946,7 +946,31 @@ if (mode === "video") {
     }
   );
 }
+let micEnabled = true;
+let cameraEnabled = mode === "video";
 
+const micButton = document.getElementById("toggleMicBtn");
+const cameraButton = document.getElementById("toggleCameraBtn");
+
+micButton.textContent = "🎙️ Couper le micro";
+
+micButton.onclick = async () => {
+  micEnabled = !micEnabled;
+  await room.localParticipant.setMicrophoneEnabled(micEnabled);
+  micButton.textContent = micEnabled
+    ? "🎙️ Couper le micro"
+    : "🔇 Activer le micro";
+};
+
+cameraButton.style.display = mode === "video" ? "inline-block" : "none";
+
+cameraButton.onclick = async () => {
+  cameraEnabled = !cameraEnabled;
+  await room.localParticipant.setCameraEnabled(cameraEnabled);
+  cameraButton.textContent = cameraEnabled
+    ? "📷 Couper la caméra"
+    : "📷 Activer la caméra";
+};
 toast("Connexion à l'appel réussie ❤️");
 
 } catch (error) {
