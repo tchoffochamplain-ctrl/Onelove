@@ -900,8 +900,9 @@ callTitle.textContent = mode === "video"
 : "Appel audio ONELOVE ❤️";
 
 callScreen.style.display = "block";
-localContainer.parentElement.style.display =
-mode === "video" ? "block" : "none";
+const cameraTitle = localContainer.previousElementSibling;
+cameraTitle.style.display = mode === "video" ? "block" : "none";
+localContainer.style.display = mode === "video" ? "block" : "none";
 
 const room = new LivekitClient.Room();
 activeCallRoom = room;
