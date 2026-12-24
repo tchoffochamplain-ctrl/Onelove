@@ -1528,6 +1528,11 @@ async function startNotificationRealtime() {
 startNotificationRealtime();
   let callRealtimeChannel = null;
 async function showIncomingCallNotification(call) {
+    const { data: callerProfile } = await supabaseClient
+    .from("profiles")
+    .select("display_name, avatar_url")
+    .eq("id", call.caller_id)
+    .maybeSingle();
   return new Promise((resolve) => {
     const overlay = document.createElement("div");
 
