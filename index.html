@@ -1430,15 +1430,9 @@ render();
 </script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const SUPABASE_URL = "https://njxlqdcqhfgrntfpvrlx.supabase.co";
+ SUPABASE_URL = "https://njxlqdcqhfgrntfpvrlx.supabase.co";
 const SUPABASE_KEY = "sb_publishable_D-aEFk0ZbcJeC0XPt97Qyg_MBM977TH";
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-console.log("Connexion ONELOVE à Supabase initialisée !");
   async function checkAdminAccess(){
   const { data: { user } } = await supabaseClient.auth.getUser();
 
