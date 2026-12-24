@@ -1655,8 +1655,9 @@ message.textContent =
     `;
 
     function finish(answer) {
-      overlay.remove();
-      resolve(answer);
+  stopOneLoveRingtone();
+  overlay.remove();
+  resolve(answer);
     }
 
     accept.onclick = () => finish(true);
