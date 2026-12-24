@@ -1548,7 +1548,11 @@ function playOneLoveRingtone() {
     const ring = () => {
       if (!ringtoneContext || ringtoneContext.state === "closed") return;
 
-      [660, 880].forEach((frequency, index) => {
+      const frequencies = call.call_type === "video"
+  ? [880, 1175, 1320]
+  : [440, 554];
+
+frequencies.forEach((frequency, index) => {
         const oscillator = ringtoneContext.createOscillator();
         const gain = ringtoneContext.createGain();
 
