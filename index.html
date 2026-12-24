@@ -1535,7 +1535,56 @@ async function showIncomingCallNotification(call) {
     .maybeSingle();
   return new Promise((resolve) => {
     const overlay = document.createElement("div");
+let ringtoneInterval = null;
+let ringtoneContext = null;
 
+function playOneLoveRingtone() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+
+    ringtoneContext = new AudioCtx();
+
+    const ring = () => {
+      if (!ringtoneContext || ringtoneContext.state === "closed") return;
+
+      [660, 880].forEach((frequency, index) => {
+        const oscillator = ringtoneContext.createOscillator();
+        const gain = ringtoneContext.createGain();
+
+        oscillator.frequency.value = frequency;
+        gain.gain.value = 0.08;
+
+        oscillator.connect(gain);
+        gain.connect(ringtoneContext.destination);
+
+        oscillator.start(ringtoneContext.currentTime + index * 0.2);
+        oscillator.stop(ringtoneContext.currentTime + index * 0.2 + 0.18);
+      });
+    };
+
+    ringtoneContext.resume().then(() => {
+      ring();
+      ringtoneInterval = setInterval(ring, 1800);
+    });
+  } catch (error) {
+    console.log("Sonnerie indisponible", error);
+  }
+}
+
+function stopOneLoveRingtone() {
+  if (ringtoneInterval) {
+    clearInterval(ringtoneInterval);
+    ringtoneInterval = null;
+  }
+
+  if (ringtoneContext) {
+    ringtoneContext.close();
+    ringtoneContext = null;
+  }
+}
+
+playOneLoveRingtone();
     overlay.style.cssText = `
       position:fixed;
       inset:0;
