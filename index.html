@@ -1551,11 +1551,7 @@ async function startCallRealtime() {
 
         if (call.status !== "ringing") return;
 
-        const accepted = confirm(
-          call.call_type === "video"
-            ? "🎥 Appel vidéo entrant. Accepter ?"
-            : "📞 Appel audio entrant. Accepter ?"
-        );
+        const accepted = await showIncomingCallNotification(call);
 
         const { error } = await supabaseClient
           .from("call_sessions")
