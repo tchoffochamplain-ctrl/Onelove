@@ -1613,7 +1613,16 @@ playOneLoveRingtone();
   box-shadow:0 15px 50px rgba(229,9,32,0.25);
   border:1px solid #ffd5dc;
 `;
-
+box.animate(
+  [
+    { opacity: 0, transform: "translateY(25px) scale(0.85)" },
+    { opacity: 1, transform: "translateY(0) scale(1)" }
+  ],
+  {
+    duration: 450,
+    easing: "cubic-bezier(.2,.8,.2,1)"
+  }
+);
     const title = document.createElement("h2");
     title.textContent = call.call_type === "video"
       ? "🎥 Appel vidéo entrant"
