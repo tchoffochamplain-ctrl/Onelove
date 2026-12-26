@@ -1503,6 +1503,9 @@ document.getElementById("saveNewPassword").onclick = async () => {
   }
 };
     if (event === "SIGNED_IN") {
+      if (event === "INITIAL_SESSION") {
+  setTimeout(() => loadCreditBalance(), 500);
+      }
       setTimeout(() => loadCreditBalance(), 500);
     setTimeout(() => startNotificationRealtime(), 0);
       setTimeout(() => startCallRealtime(), 0);
