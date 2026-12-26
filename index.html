@@ -1348,6 +1348,33 @@ document.getElementById("adminActions").style.display =
   render();
 });
 const modal=document.getElementById("modalBack");
+  async function loadCreditBalance(){
+  const {data:{user}} = await supabaseClient.auth.getUser();
+  if(!user) return;
+
+  const {data,error} = await supabaseClient
+    .from("credit_wallets")
+    .select("purchased_credits,daily_free_credits,daily_free_date")
+    .eq("user_id",user.id)
+    .maybeSingle();
+
+  if(error){
+    console.error("Erreur crédits :",error);
+    return;
+  }
+
+  const today = new Intl.DateTimeFormat("en-CA",{
+    timeZone:"Africa/Douala"
+  }).format(new Date());
+
+  const daily = data?.daily_free_date === today
+    ? Number(data.daily_free_credits || 0) : 0;
+
+  const purchased = Number(data?.purchased_credits || 0);
+
+  document.getElementById("creditBalance").textContent =
+    "💎 " + (daily + purchased) + " crédits";
+  }
 function openModal(login){document.getElementById("modalTitle").textContent=login?"Content de vous revoir !":"Rejoignez ONELOVE";document.getElementById("modalText").textContent=login?"Connectez-vous pour retrouver votre espace.":"Créez votre compte pour commencer à faire des rencontres.";document.getElementById("submitAuth").textContent=login?"Se connecter":"Créer mon compte";modal.classList.add("show")}
 document.getElementById("signupBtn").onclick=()=>openModal(false);document.getElementById("loginBtn").onclick=()=>openModal(true);document.getElementById("profileBtn").onclick=()=>openModal(false);document.getElementById("closeModal").onclick=()=>modal.classList.remove("show");modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("show")});
   document.getElementById("forgotPasswordBtn").onclick = async () => {
